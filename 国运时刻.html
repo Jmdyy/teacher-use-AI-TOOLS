@@ -1,0 +1,4442 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0907">
+<title>国运时刻 · 上下五千年</title>
+<meta name="description" content="国运时刻：从良渚文明初曙到 2026 年“十五五”开局，以八卷四十五个历史时刻，回望上下五千年的中国国运长卷。">
+<meta name="author" content="国运时刻">
+<meta property="og:title" content="国运时刻 · 上下五千年">
+<meta property="og:description" content="一条从未断流的文明长河，四十五个决定命运的关键时刻。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23b63628'/%3E%3Crect x='5' y='5' width='54' height='54' rx='4' fill='none' stroke='%23f6dfb8' stroke-width='2'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f8e8c9' font-family='KaiTi,serif'%3E%E5%9B%BD%3C/text%3E%3C/svg%3E">
+<style>
+/* =========================================================
+   国运时刻 · 上下五千年
+   1. 变量与基础   2. 顶栏 / 菜单   3. 首屏星盘
+   4. 卷首语       5. 时间长卷       6. 古今回响
+   7. 此刻 / 页脚  8. 弹层 / 提示    9. 动效与响应式
+   ========================================================= */
+
+/* ---------- 1. 变量与基础 ---------- */
+:root {
+  --ink: #0b0907;
+  --ink-2: #0f0c09;
+  --ink-3: #15110d;
+  --paper: #eee5d2;
+  --paper-deep: #e3d6bd;
+  --ivory: #f2e8d5;
+  --muted: #b6a993;
+  --faint: #8b7e69;
+  --gold: #d3ad68;
+  --gold-bright: #f3d69a;
+  --gold-deep: #9d7a41;
+  --cinnabar: #c34232;
+  --cinnabar-deep: #932a20;
+  --line: rgba(211, 173, 104, 0.18);
+  --line-strong: rgba(211, 173, 104, 0.36);
+  --paper-ink: #211a12;
+  --paper-muted: #5c4f3e;
+  --paper-faint: #75654f;
+  --paper-red: #a33226;
+  --paper-line: rgba(33, 26, 18, 0.16);
+  --font-display: "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "Source Han Serif CN", "STZhongsong", "Songti SC", "STSong", "SimSun", serif;
+  --font-body: "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  --font-kai: "STKaiti", "KaiTi", "Kaiti SC", "LXGW WenKai", "Noto Serif SC", serif;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --header-h: 72px;
+  --chapternav-h: 56px;
+  --container: 1240px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 18px);
+  scrollbar-gutter: stable;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--ivory);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  font-weight: 400;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 全局纸纹颗粒 */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+html.modal-open, html.menu-open, body.modal-open, body.menu-open { overflow: hidden; }
+
+::selection { background: rgba(195, 66, 50, 0.86); color: #fff8ea; }
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+img, svg { display: block; max-width: 100%; }
+h1, h2, h3, h4, p, dl, dd, blockquote, figure { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+em { font-style: normal; }
+strong { font-weight: 700; }
+
+:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.container { width: min(calc(100% - 48px), var(--container)); margin-inline: auto; }
+.container-wide { width: min(calc(100% - 64px), 1320px); margin-inline: auto; }
+
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 12px;
+  z-index: 2000;
+  padding: 10px 18px;
+  background: var(--gold-bright);
+  color: #1b1209;
+  font-size: 0.84rem;
+  letter-spacing: 0.08em;
+  border-radius: 2px;
+  transform: translateY(-160%);
+  transition: transform 0.25s ease;
+}
+.skip-link:focus { transform: translateY(0); }
+
+.noscript-note {
+  position: fixed;
+  left: 12px; right: 12px; bottom: 12px;
+  z-index: 1500;
+  padding: 14px 18px;
+  background: #f6e8cc;
+  color: #2a1c10;
+  border-left: 3px solid var(--cinnabar);
+  font-size: 0.86rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+.section-kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--gold);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+.section-kicker span {
+  padding-right: 12px;
+  border-right: 1px solid var(--line-strong);
+  font-family: var(--font-display);
+  font-size: 0.64rem;
+  letter-spacing: 0.26em;
+  color: rgba(211, 173, 104, 0.68);
+}
+.section-kicker.center { justify-content: center; }
+.section-kicker.light { color: var(--gold-bright); }
+
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  z-index: 320;
+  background: rgba(255, 255, 255, 0.04);
+  pointer-events: none;
+}
+.scroll-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--cinnabar) 0%, #e7a85e 55%, var(--gold-bright) 100%);
+  will-change: transform;
+}
+
+/* 入场 / 滚动显现 */
+@keyframes heroIn {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes dialIn {
+  from { opacity: 0; transform: translateY(22px) scale(0.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
+  transition-delay: var(--delay, 0s);
+}
+.reveal.in { opacity: 1; transform: none; }
+
+/* ---------- 2. 顶栏 / 移动端菜单 ---------- */
+.site-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--header-h);
+  z-index: 220;
+  border-bottom: 1px solid transparent;
+  transition: background 0.35s ease, border-color 0.35s ease, backdrop-filter 0.35s ease;
+}
+.site-header.scrolled {
+  background: rgba(9, 8, 6, 0.82);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  backdrop-filter: blur(18px) saturate(145%);
+  border-bottom-color: var(--line);
+}
+.header-inner {
+  width: min(calc(100% - 48px), 1360px);
+  height: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  flex: none;
+  border-radius: 3px;
+}
+.brand-seal {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  padding-bottom: 2px;
+  border-radius: 3px;
+  background: linear-gradient(145deg, #ce503d 0%, #a33124 58%, #8d271d 100%);
+  color: #f9e7c7;
+  font-family: var(--font-kai);
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: inset 0 0 0 1px rgba(255, 226, 178, 0.55), inset 0 0 0 4px rgba(117, 22, 14, 0.3), 0 5px 16px rgba(0, 0, 0, 0.35);
+}
+.brand-text { display: flex; flex-direction: column; line-height: 1.25; }
+.brand-text strong {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--ivory);
+}
+.brand-text small {
+  margin-top: 3px;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: #a1937d;
+}
+.nav-links { display: flex; align-items: center; gap: clamp(24px, 3vw, 42px); }
+.nav-links a {
+  position: relative;
+  padding: 8px 0;
+  font-size: 0.83rem;
+  letter-spacing: 0.14em;
+  color: #c7bba6;
+  transition: color 0.3s ease;
+  white-space: nowrap;
+}
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 2px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold-bright), rgba(211, 173, 104, 0.2));
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.35s var(--ease);
+}
+.nav-links a:hover { color: var(--gold-bright); }
+.nav-links a:hover::after { transform: scaleX(1); }
+.header-actions { display: flex; align-items: center; gap: 10px; flex: none; }
+.sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: #cdbb9d;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  background: rgba(255, 255, 255, 0.02);
+  transition: color 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+.sound-toggle:hover { color: var(--ivory); border-color: var(--line-strong); }
+.sound-bars {
+  width: 14px;
+  height: 13px;
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+}
+.sound-bars i {
+  display: block;
+  width: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  height: 5px;
+  transform-origin: 50% 100%;
+}
+.sound-bars i:nth-child(2) { height: 9px; }
+.sound-bars i:nth-child(3) { height: 12px; }
+.sound-bars i:nth-child(4) { height: 7px; }
+.sound-toggle.is-on {
+  color: var(--gold-bright);
+  border-color: rgba(211, 173, 104, 0.5);
+  background: rgba(211, 173, 104, 0.08);
+}
+.sound-toggle.is-on .sound-bars i { animation: soundBar 0.9s ease-in-out infinite alternate; }
+.sound-toggle.is-on .sound-bars i:nth-child(1) { animation-delay: -0.2s; }
+.sound-toggle.is-on .sound-bars i:nth-child(2) { animation-delay: -0.5s; }
+.sound-toggle.is-on .sound-bars i:nth-child(3) { animation-delay: -0.1s; }
+.sound-toggle.is-on .sound-bars i:nth-child(4) { animation-delay: -0.35s; }
+@keyframes soundBar {
+  0% { transform: scaleY(0.35); opacity: 0.65; }
+  100% { transform: scaleY(1); opacity: 1; }
+}
+.menu-toggle {
+  display: none;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: #eadabf;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+.menu-toggle:hover { border-color: var(--line-strong); background: rgba(255, 255, 255, 0.04); }
+.menu-bars { width: 16px; height: 14px; display: flex; flex-direction: column; justify-content: center; gap: 5px; }
+.menu-bars i { display: block; height: 1.4px; width: 100%; background: currentColor; border-radius: 1px; transition: transform 0.3s var(--ease); }
+.menu-toggle[aria-expanded="true"] .menu-bars i:first-child { transform: translateY(3.2px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] .menu-bars i:last-child { transform: translateY(-3.2px) rotate(-45deg); }
+
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 210;
+  padding: calc(var(--header-h) + 24px) 24px 28px;
+  overflow-y: auto;
+  background:
+    radial-gradient(circle at 86% 2%, rgba(137, 48, 31, 0.38), transparent 42%),
+    radial-gradient(circle at 0% 100%, rgba(111, 84, 43, 0.2), transparent 45%),
+    rgba(8, 7, 5, 0.988);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: opacity 0.35s ease, transform 0.35s var(--ease), visibility 0.35s;
+}
+.mobile-menu.open { opacity: 1; visibility: visible; transform: none; }
+.mobile-menu-inner { min-height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 34px; max-width: 560px; margin: 0 auto; }
+.mobile-nav { display: flex; flex-direction: column; }
+.mm-link {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 7.4vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ivory);
+}
+.mm-link span {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+}
+.mm-label { margin-bottom: 12px; font-size: 0.68rem; letter-spacing: 0.24em; color: #a1937d; }
+.mm-chapter-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 18px; }
+.mm-chapter-link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 0;
+  color: #c4b69f;
+  font-size: 0.83rem;
+  letter-spacing: 0.06em;
+  transition: color 0.25s ease;
+}
+.mm-chapter-link i {
+  width: 23px; height: 23px;
+  display: grid; place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-style: normal;
+  font-family: var(--font-display);
+  font-size: 0.64rem;
+  color: var(--gold);
+  flex: none;
+}
+.mm-chapter-link:hover { color: var(--gold-bright); }
+.mm-foot { font-family: var(--font-kai); font-size: 0.95rem; letter-spacing: 0.2em; color: #8f816b; text-align: center; }
+
+/* ---------- 3. 首屏星盘 ---------- */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: calc(var(--header-h) + 34px) 0 96px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 76% 40%, #3e2818 0%, #1b130d 37%, #0b0907 72%);
+}
+#heroStars { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; opacity: 0.9; }
+.hero-sun {
+  position: absolute;
+  z-index: 2;
+  top: 34%;
+  right: clamp(8px, 6.4vw, 64px);
+  width: clamp(320px, 32vw, 480px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  background: radial-gradient(circle at 47% 42%, #fff1cd 0%, #f7d793 15%, #eab067 34%, #cf7a47 50%, #a8442f 63%, rgba(110, 37, 24, 0.48) 73%, rgba(40, 18, 12, 0) 77%);
+  box-shadow: 0 0 110px 24px rgba(224, 142, 73, 0.2), 0 0 250px 86px rgba(167, 68, 36, 0.12);
+  opacity: 0.86;
+  animation: sunBreath 9s ease-in-out infinite alternate;
+}
+@keyframes sunBreath {
+  from { transform: translateY(-50%) scale(1); opacity: 0.9; }
+  to { transform: translateY(-50%) scale(1.035); opacity: 1; }
+}
+.hero-mountains {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  width: 100%;
+  height: clamp(300px, 48vh, 520px);
+  z-index: 3;
+}
+.hero-mist {
+  position: absolute;
+  z-index: 4;
+  left: -10%; right: -10%;
+  height: 150px;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 50%, rgba(238, 201, 145, 0.14), transparent 66%);
+  filter: blur(20px);
+}
+.mist-one { bottom: 11%; animation: drift 24s ease-in-out infinite alternate; }
+.mist-two { bottom: 24%; opacity: 0.7; animation: drift 30s ease-in-out -9s infinite alternate-reverse; }
+@keyframes drift {
+  from { transform: translateX(-4%); }
+  to { transform: translateX(4%); }
+}
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(7, 6, 5, 0.42) 0%, transparent 23%, transparent 68%, rgba(11, 9, 7, 0.92) 100%),
+    linear-gradient(90deg, rgba(9, 8, 6, 0.74) 0%, rgba(9, 8, 6, 0.3) 34%, transparent 56%);
+}
+.hero-inner {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: center;
+  gap: clamp(12px, 3vw, 44px);
+}
+.hero-copy { min-width: 0; padding-top: 4px; }
+.hero-kicker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  margin-bottom: 24px;
+  color: var(--gold);
+  font-size: 0.76rem;
+  letter-spacing: 0.22em;
+  animation: heroIn 0.9s var(--ease) 0.08s both;
+}
+.kicker-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--cinnabar);
+  box-shadow: 0 0 0 4px rgba(195, 66, 50, 0.18);
+  flex: none;
+}
+.kicker-en {
+  margin-left: 4px;
+  padding-left: 14px;
+  border-left: 1px solid var(--line);
+  color: rgba(210, 190, 160, 0.5);
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  letter-spacing: 0.26em;
+}
+.hero-title { color: var(--ivory); }
+.hero-title-sub {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: 6px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.15rem, 2.05vw, 1.68rem);
+  letter-spacing: 0.42em;
+  line-height: 1.5;
+  color: #e4c288;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.5);
+  animation: heroIn 0.95s var(--ease) 0.2s both;
+}
+.hero-title-sub i {
+  width: clamp(28px, 4vw, 54px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+  flex: none;
+}
+.hero-title-main {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(10px, 1.2vw, 18px);
+  margin: 14px 0 0 -8px;
+  animation: heroIn 1.05s var(--ease) 0.3s both;
+}
+.hero-guo {
+  font-family: var(--font-kai);
+  font-weight: 700;
+  font-size: clamp(7rem, 13.4vw, 12.6rem);
+  line-height: 0.86;
+  letter-spacing: 0.01em;
+  padding-right: 0.05em;
+  background: linear-gradient(180deg, #fff4d4 0%, #f1d08e 32%, #d3a258 61%, #9e6d34 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.55));
+}
+.hero-seal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  width: clamp(42px, 4.4vw, 58px);
+  padding: clamp(8px, 0.9vw, 11px) 0;
+  margin-bottom: clamp(10px, 1.5vw, 22px);
+  border-radius: 3px;
+  background: linear-gradient(150deg, #c64b38 0%, #a33124 55%, #8c271d 100%);
+  color: #f9e8c9;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1rem, 1.55vw, 1.35rem);
+  line-height: 1.32;
+  box-shadow: inset 0 0 0 1px rgba(255, 225, 175, 0.5), inset 0 0 0 3px rgba(120, 24, 15, 0.35), 0 8px 22px rgba(0, 0, 0, 0.35);
+  transform: rotate(2deg);
+  flex: none;
+}
+.hero-lead {
+  max-width: 32em;
+  margin-top: 26px;
+  color: #c9bda8;
+  font-size: clamp(0.96rem, 1.12vw, 1.05rem);
+  line-height: 2.05;
+  letter-spacing: 0.03em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+  animation: heroIn 0.95s var(--ease) 0.48s both;
+}
+.hero-lead em {
+  color: var(--gold-bright);
+  font-family: var(--font-display);
+  font-weight: 600;
+  white-space: nowrap;
+  border-bottom: 1px solid rgba(211, 173, 104, 0.45);
+  padding-bottom: 2px;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 32px;
+  animation: heroIn 0.95s var(--ease) 0.6s both;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 26px;
+  border-radius: 2px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  white-space: nowrap;
+  transition: transform 0.35s var(--ease), background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, color 0.35s ease;
+}
+.btn svg { width: 17px; height: 17px; flex: none; }
+.btn-primary {
+  background: linear-gradient(135deg, #f0d59a 0%, #cf9f57 56%, #b88744 100%);
+  color: #1b120a;
+  font-weight: 700;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45), 0 0 32px rgba(211, 173, 104, 0.22);
+}
+.btn-primary svg { transition: transform 0.35s var(--ease); }
+.btn-primary:hover svg { transform: translateY(3px); }
+.btn-ghost {
+  border: 1px solid rgba(211, 173, 104, 0.32);
+  color: #f0e5d2;
+  background: rgba(12, 10, 8, 0.34);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.btn-ghost:hover { border-color: rgba(243, 214, 154, 0.6); background: rgba(211, 173, 104, 0.1); transform: translateY(-2px); }
+.btn-arrow { font-style: normal; transition: transform 0.35s var(--ease); }
+.btn-ghost:hover .btn-arrow { transform: translateX(4px); }
+.hero-stats {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(20px, 3vw, 42px);
+  margin-top: 42px;
+  animation: heroIn 0.95s var(--ease) 0.74s both;
+}
+.hero-stats > div { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.hero-stats > div + div { padding-left: clamp(20px, 3vw, 42px); border-left: 1px solid var(--line); }
+.hero-stats dt {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.65rem, 2.5vw, 2.2rem);
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  color: var(--gold-bright);
+}
+.hero-stats sup { font-size: 0.85rem; margin-left: 2px; color: var(--gold); vertical-align: super; }
+.hero-stats dd { font-size: 0.7rem; letter-spacing: 0.18em; color: #a69982; white-space: nowrap; }
+
+.hero-dial {
+  position: relative;
+  width: min(100%, 520px);
+  aspect-ratio: 1 / 1;
+  justify-self: end;
+  margin-right: 4px;
+  animation: dialIn 1.3s var(--ease-out) 0.4s both;
+}
+.hero-dial::before {
+  content: "";
+  position: absolute;
+  inset: 1%;
+  z-index: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, rgba(11, 9, 7, 0.84) 0%, rgba(11, 9, 7, 0.64) 46%, rgba(11, 9, 7, 0.28) 64%, rgba(11, 9, 7, 0) 76%);
+}
+.dial-art { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.dial-spin { transform-box: view-box; transform-origin: 50% 50%; animation: spinSlow 120s linear infinite; }
+.dial-spin-reverse { transform-box: view-box; transform-origin: 50% 50%; animation: spinSlow 190s linear infinite reverse; }
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+.dial-ring-text {
+  font-family: var(--font-display);
+  font-size: 12.2px;
+  font-weight: 500;
+  fill: rgba(243, 214, 154, 0.52);
+}
+.dial-labels, .dial-nodes { position: absolute; inset: 0; }
+.dial-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(10px, 0.82vw, 12px);
+  letter-spacing: 0.14em;
+  padding-left: 0.14em;
+  color: #e2d1b5;
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.88);
+  transition: color 0.3s ease, opacity 0.3s ease;
+  z-index: 2;
+}
+.dial-label.is-hot { color: var(--gold-bright); }
+.dial-node {
+  position: absolute;
+  width: clamp(32px, 2.62vw, 38px);
+  height: clamp(32px, 2.62vw, 38px);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(211, 173, 104, 0.5);
+  background: rgba(11, 9, 7, 0.86);
+  color: #efd6a4;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(0.74rem, 0.86vw, 0.9rem);
+  line-height: 1;
+  cursor: pointer;
+  z-index: 4;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.42);
+  transition: transform 0.35s var(--ease), background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+}
+.dial-node.is-hot, .dial-node:hover, .dial-node:focus-visible {
+  transform: translate(-50%, -50%) scale(1.13);
+  background: linear-gradient(145deg, #cb4e3b 0%, #9f2d22 100%);
+  border-color: #f4dca8;
+  color: #fff3dc;
+  box-shadow: 0 0 0 5px rgba(195, 66, 50, 0.16), 0 0 28px rgba(226, 128, 84, 0.36);
+}
+.dial-center {
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  width: 36%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-radius: 50%;
+  border: 1px solid rgba(243, 214, 154, 0.22);
+  background: radial-gradient(circle at 50% 35%, rgba(28, 21, 14, 0.94) 0%, rgba(10, 8, 6, 0.88) 74%);
+  box-shadow: 0 0 0 6px rgba(11, 9, 7, 0.3), 0 0 44px rgba(0, 0, 0, 0.5), inset 0 0 36px rgba(0, 0, 0, 0.55);
+  z-index: 5;
+  pointer-events: none;
+}
+.dial-eyebrow {
+  font-family: var(--font-display);
+  font-size: clamp(8px, 0.72vw, 10.5px);
+  letter-spacing: 0.28em;
+  padding-left: 0.28em;
+  color: var(--gold);
+  margin-bottom: 2px;
+}
+.dial-seal {
+  font-family: var(--font-kai);
+  font-weight: 700;
+  font-size: clamp(2.1rem, 3.75vw, 3.05rem);
+  line-height: 1.08;
+  letter-spacing: 0.04em;
+  padding-left: 0.04em;
+  background: linear-gradient(180deg, #fff0c9 0%, #dcb068 62%, #a9773a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.dial-caption {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(9px, 0.82vw, 12px);
+  letter-spacing: 0.06em;
+  color: #e2cead;
+  line-height: 1.35;
+}
+.dial-years {
+  margin-top: 3px;
+  font-size: clamp(7.5px, 0.66vw, 9.5px);
+  letter-spacing: 0.03em;
+  color: #9d8b71;
+  white-space: nowrap;
+  line-height: 1.35;
+}
+.hero-rail {
+  display: none;
+  position: absolute;
+  top: 50%;
+  z-index: 11;
+  transform: translateY(-50%);
+  writing-mode: vertical-rl;
+  font-family: var(--font-kai);
+  font-size: 0.84rem;
+  letter-spacing: 0.4em;
+  color: rgba(228, 204, 164, 0.4);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.hero-rail::before {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 44px;
+  margin: 0 auto 14px;
+  background: linear-gradient(180deg, transparent, rgba(211, 173, 104, 0.55));
+}
+.hero-rail-left { left: 24px; }
+.hero-rail-right { right: 24px; }
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  z-index: 12;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding-left: 0.3em;
+  color: rgba(226, 205, 169, 0.62);
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  transition: color 0.3s ease;
+}
+.scroll-cue:hover { color: var(--gold-bright); }
+.scroll-cue i {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 42px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(211, 173, 104, 0.55), transparent);
+}
+.scroll-cue i::after {
+  content: "";
+  position: absolute;
+  left: 0; top: -20px;
+  width: 1px; height: 20px;
+  background: var(--gold-bright);
+  animation: scrollDrop 2.4s ease-in-out infinite;
+}
+@keyframes scrollDrop {
+  0% { top: -20px; opacity: 0; }
+  25% { opacity: 1; }
+  100% { top: 42px; opacity: 0; }
+}
+
+/* ---------- 4. 卷首语 ---------- */
+.preface {
+  position: relative;
+  padding: 112px 0 122px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #0b0907 0%, #0f0c09 48%, #0b0907 100%);
+}
+.preface::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line-strong) 28%, var(--line-strong) 72%, transparent);
+}
+.preface-orbit {
+  position: absolute;
+  right: -280px; top: -250px;
+  width: 760px; height: 760px;
+  border-radius: 50%;
+  border: 1px solid rgba(211, 173, 104, 0.08);
+  pointer-events: none;
+}
+.preface-orbit::before, .preface-orbit::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(211, 173, 104, 0.06);
+}
+.preface-orbit::before { inset: 74px; }
+.preface-orbit::after { inset: 168px; border-style: dashed; }
+.preface-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(36px, 6vw, 92px);
+}
+.preface-aside { position: sticky; top: calc(var(--header-h) + 34px); }
+.vertical-quote {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 36px 0 0;
+  padding-right: 18px;
+  border-right: 1px solid var(--line-strong);
+}
+.vertical-quote p {
+  writing-mode: vertical-rl;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.14rem;
+  letter-spacing: 0.28em;
+  line-height: 2;
+  color: var(--gold);
+}
+.vertical-quote cite {
+  writing-mode: vertical-rl;
+  padding-top: 28px;
+  font-style: normal;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  line-height: 1.8;
+  color: #8f816c;
+  white-space: nowrap;
+}
+.aside-index {
+  display: inline-grid;
+  place-items: center;
+  width: 46px; height: 46px;
+  margin: 42px 0 0 10px;
+  border-radius: 3px;
+  background: linear-gradient(145deg, #c64b38, #9f2d21);
+  color: #f7e2bf;
+  font-family: var(--font-kai);
+  font-size: 1.5rem;
+  line-height: 1;
+  box-shadow: inset 0 0 0 1px rgba(255, 225, 175, 0.45), inset 0 0 0 4px rgba(120, 24, 15, 0.28), 0 8px 20px rgba(0, 0, 0, 0.3);
+  transform: rotate(-3deg);
+}
+.preface-main { min-width: 0; }
+.preface-statement {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.9rem, 3.9vw, 3.35rem);
+  line-height: 1.44;
+  letter-spacing: 0.02em;
+  color: var(--ivory);
+  margin-bottom: 30px;
+}
+.preface-statement span {
+  position: relative;
+  z-index: 0;
+  display: inline-block;
+  color: var(--gold-bright);
+  white-space: nowrap;
+}
+.preface-statement span::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0.08em;
+  height: 0.16em;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(195, 66, 50, 0.78), rgba(195, 66, 50, 0.08));
+}
+.preface-lead p {
+  max-width: 46em;
+  margin-bottom: 16px;
+  color: #bdb09a;
+  font-size: clamp(0.95rem, 1.06vw, 1.03rem);
+  line-height: 2.08;
+  letter-spacing: 0.02em;
+}
+.preface-lead strong { color: var(--ivory); font-weight: 600; }
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 44px;
+}
+.pillar {
+  position: relative;
+  padding: 26px 24px 26px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.008));
+  transition: transform 0.4s var(--ease), border-color 0.35s ease, background 0.35s ease;
+}
+.pillar::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0;
+  width: 2px; height: 0;
+  background: linear-gradient(180deg, var(--gold-bright), var(--cinnabar));
+  transition: height 0.45s var(--ease);
+}
+.pillar:hover { transform: translateY(-5px); border-color: rgba(211, 173, 104, 0.42); background: linear-gradient(160deg, rgba(211, 173, 104, 0.085), rgba(255, 255, 255, 0.012)); }
+.pillar:hover::before { height: 100%; }
+.pillar-char {
+  position: absolute;
+  right: 4px; top: -24px;
+  font-family: var(--font-kai);
+  font-size: 7.8rem;
+  line-height: 1;
+  color: rgba(211, 173, 104, 0.065);
+  pointer-events: none;
+  user-select: none;
+  transition: color 0.4s ease, transform 0.5s var(--ease);
+}
+.pillar:hover .pillar-char { color: rgba(211, 173, 104, 0.11); transform: translateY(4px); }
+.pillar-no {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+}
+.pillar h3 {
+  margin: 14px 0 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: 0.04em;
+  color: var(--ivory);
+}
+.pillar h3 span {
+  display: block;
+  margin-top: 5px;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.73rem;
+  letter-spacing: 0.16em;
+  color: #a8977d;
+}
+.pillar p { color: #a99d89; font-size: 0.86rem; line-height: 1.9; }
+.preface-sign {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 34px;
+  font-family: var(--font-kai);
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  color: #c8b89d;
+}
+.preface-sign span { width: 36px; height: 1px; background: linear-gradient(90deg, var(--gold), transparent); }
+
+/* ---------- 5. 五千年长卷 ---------- */
+.timeline-section {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 80px;
+  background: #0b0907;
+}
+.timeline-masthead { padding-top: 96px; text-align: center; }
+.timeline-title {
+  margin-bottom: 15px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.05rem, 4vw, 3.25rem);
+  line-height: 1.35;
+  letter-spacing: 0.06em;
+  color: var(--ivory);
+}
+.timeline-desc {
+  max-width: 600px;
+  margin: 0 auto;
+  color: #a99c86;
+  font-size: 0.95rem;
+  line-height: 1.95;
+}
+.timeline-tip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  padding: 7px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: #bcae94;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+}
+.tip-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--cinnabar);
+  box-shadow: 0 0 0 3px rgba(195, 66, 50, 0.16);
+}
+.chapter-nav {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 90;
+  margin-top: 34px;
+  background: rgba(10, 8, 6, 0.88);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  border-top: 1px solid rgba(211, 173, 104, 0.1);
+  border-bottom: 1px solid rgba(211, 173, 104, 0.13);
+}
+.chapter-nav-inner {
+  width: min(calc(100% - 32px), 1280px);
+  height: var(--chapternav-h);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.chapter-nav-inner::-webkit-scrollbar { display: none; }
+.chapter-nav button {
+  flex: 1 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  color: #a89b85;
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  transition: color 0.3s ease, background 0.3s ease;
+}
+.chapter-nav button i {
+  width: 25px; height: 25px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(211, 173, 104, 0.24);
+  font-style: normal;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.7rem;
+  color: #d4b47a;
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.chapter-nav button:hover { color: #f0e4cf; }
+.chapter-nav button.active { color: #fff2dc; background: rgba(211, 173, 104, 0.09); }
+.chapter-nav button.active i {
+  background: linear-gradient(145deg, #c94b39 0%, #9f2d22 100%);
+  border-color: rgba(255, 223, 172, 0.45);
+  color: #fff0d2;
+  box-shadow: 0 3px 10px rgba(150, 42, 31, 0.35);
+}
+.timeline-body {
+  position: relative;
+  width: min(calc(100% - 48px), var(--container));
+  margin-inline: auto;
+}
+.timeline-rail {
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 50%;
+  width: 1px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(211, 173, 104, 0) 0%, rgba(211, 173, 104, 0.24) 5%, rgba(211, 173, 104, 0.24) 95%, rgba(211, 173, 104, 0) 100%);
+}
+.timeline-rail-fill {
+  position: absolute;
+  left: 50%; top: 0;
+  width: 2px;
+  height: 0;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, rgba(243, 214, 154, 0.12) 0%, var(--gold) 14%, #e7a359 62%, var(--cinnabar) 100%);
+  box-shadow: 0 0 14px rgba(211, 173, 104, 0.4);
+  will-change: height;
+}
+.chapter { position: relative; scroll-margin-top: calc(var(--chapternav-h) - 10px); }
+.chapter-head {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  margin: 46px auto 34px;
+  padding: 52px 36px 34px;
+  text-align: center;
+  background: radial-gradient(ellipse 62% 58% at 50% 52%, #0b0907 0%, #0b0907 56%, rgba(11, 9, 7, 0.96) 70%, rgba(11, 9, 7, 0) 100%);
+  isolation: isolate;
+}
+.chapter-head::before {
+  content: "";
+  position: absolute;
+  top: 14px; left: 50%;
+  width: 1px; height: 24px;
+  background: linear-gradient(180deg, var(--ch-accent), transparent);
+}
+.chapter-watermark {
+  position: absolute;
+  left: 50%; top: 50%;
+  z-index: -1;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-kai);
+  font-weight: 700;
+  font-size: clamp(9rem, 19vw, 17rem);
+  line-height: 1;
+  color: var(--ch-accent);
+  opacity: 0.055;
+  pointer-events: none;
+  user-select: none;
+}
+.chapter-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  color: #a59780;
+}
+.chapter-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border: 1px solid rgba(211, 173, 104, 0.3);
+  border-color: color-mix(in srgb, var(--ch-accent) 48%, transparent);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--ch-accent);
+  font-family: var(--font-display);
+  letter-spacing: 0.16em;
+}
+.chapter-en { font-family: var(--font-display); letter-spacing: 0.26em; color: rgba(211, 173, 104, 0.55); }
+.chapter-motto { font-family: var(--font-kai); font-size: 0.84rem; letter-spacing: 0.14em; color: #b7a68b; }
+.chapter-motto::before { content: "·"; margin-right: 11px; color: var(--faint); }
+.chapter-title {
+  margin: 18px 0 12px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.55rem, 4.9vw, 4.35rem);
+  line-height: 1.18;
+  letter-spacing: 0.16em;
+  padding-left: 0.16em;
+  color: #f5ebd8;
+  background: linear-gradient(180deg, #fff6e4 0%, #eadbc0 52%, #c9b087 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.35));
+}
+.chapter-years {
+  margin-bottom: 18px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(0.78rem, 0.9vw, 0.88rem);
+  letter-spacing: 0.18em;
+  color: var(--ch-accent);
+}
+.chapter-lead {
+  max-width: 620px;
+  margin: 0 auto;
+  color: #b5a892;
+  font-size: 0.93rem;
+  line-height: 2.05;
+  letter-spacing: 0.02em;
+}
+.chapter-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  color: #877a65;
+}
+.chapter-count::before, .chapter-count::after {
+  content: "";
+  width: 26px; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(211, 173, 104, 0.38));
+}
+.chapter-count::after { transform: rotate(180deg); }
+.moment-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+  margin-bottom: 34px;
+}
+.moment {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1fr);
+  align-items: center;
+}
+.moment.reveal[data-side="left"] { transform: translate3d(-30px, 24px, 0); }
+.moment.reveal[data-side="right"] { transform: translate3d(30px, 24px, 0); }
+.moment.reveal.in { transform: none; }
+.moment::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(50% - 48px);
+  width: 96px;
+  height: 1px;
+  z-index: 0;
+  background: linear-gradient(90deg, rgba(211, 173, 104, 0.05), rgba(211, 173, 104, 0.3) 30%, rgba(211, 173, 104, 0.3) 70%, rgba(211, 173, 104, 0.05));
+}
+.moment-node {
+  position: relative;
+  z-index: 3;
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  width: 44px; height: 44px;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.moment-node::before {
+  content: "";
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--ch-accent);
+  box-shadow: 0 0 0 5px var(--ink), 0 0 0 6px rgba(211, 173, 104, 0.3), 0 0 22px var(--ch-accent);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s ease;
+}
+.moment-node::after {
+  content: "";
+  position: absolute;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--ch-accent);
+  opacity: 0;
+  animation: nodePulse 4.2s ease-out infinite;
+}
+@keyframes nodePulse {
+  0% { transform: scale(0.55); opacity: 0; }
+  25% { opacity: 0.38; }
+  70%, 100% { transform: scale(1.55); opacity: 0; }
+}
+.moment:hover .moment-node::before, .moment:focus-within .moment-node::before { transform: scale(1.25); }
+.moment-card {
+  position: relative;
+  z-index: 1;
+  grid-row: 1;
+  padding: 25px 30px 19px;
+  border: 1px solid rgba(211, 173, 104, 0.16);
+  border-radius: 3px;
+  background: linear-gradient(152deg, rgba(29, 24, 18, 0.94) 0%, rgba(19, 15, 11, 0.96) 52%, rgba(13, 11, 8, 0.97) 100%);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.22);
+  cursor: pointer;
+  outline-offset: 3px;
+  transition: transform 0.45s var(--ease), border-color 0.35s ease, box-shadow 0.45s ease, background 0.35s ease;
+}
+.moment[data-side="left"] .moment-card { grid-column: 1; }
+.moment[data-side="right"] .moment-card { grid-column: 3; }
+.moment-card::before, .moment-card::after {
+  content: "";
+  position: absolute;
+  width: 16px; height: 16px;
+  pointer-events: none;
+  opacity: 0.72;
+  transition: width 0.35s var(--ease), height 0.35s var(--ease), opacity 0.35s ease;
+}
+.moment-card::before {
+  top: -1px; left: -1px;
+  border-top: 2px solid var(--ch-accent);
+  border-left: 2px solid var(--ch-accent);
+  border-top-left-radius: 2px;
+}
+.moment-card::after {
+  right: -1px; bottom: -1px;
+  border-right: 2px solid var(--ch-accent);
+  border-bottom: 2px solid var(--ch-accent);
+  border-bottom-right-radius: 2px;
+}
+.moment-card:hover, .moment-card:focus-visible {
+  transform: translateY(-5px);
+  border-color: rgba(211, 173, 104, 0.4);
+  border-color: color-mix(in srgb, var(--ch-accent) 42%, rgba(211, 173, 104, 0.3));
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.46), inset 0 0 0 1px rgba(243, 214, 154, 0.04);
+}
+.moment-card:hover::before, .moment-card:hover::after,
+.moment-card:focus-visible::before, .moment-card:focus-visible::after { width: 28px; height: 28px; opacity: 1; }
+.moment-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.moment-year {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.55rem, 2.16vw, 2rem);
+  line-height: 1.12;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  color: #f6dca8;
+  background: linear-gradient(95deg, #f7e1b4 0%, #ebc482 56%, #cb9b57 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.moment-tag {
+  flex: none;
+  padding: 4px 9px;
+  border: 1px solid rgba(211, 173, 104, 0.15);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.02);
+  color: #a3937b;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+.moment-name {
+  margin-bottom: 5px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.28rem, 1.72vw, 1.55rem);
+  line-height: 1.42;
+  letter-spacing: 0.02em;
+  color: var(--ivory);
+  text-wrap: balance;
+}
+.moment-tagline {
+  margin-bottom: 12px;
+  font-family: var(--font-kai);
+  font-weight: 400;
+  font-size: 1.02rem;
+  letter-spacing: 0.08em;
+  line-height: 1.55;
+  color: #e0bd7f;
+}
+.moment-summary {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  margin-bottom: 17px;
+  color: #b6a993;
+  font-size: 0.885rem;
+  line-height: 1.95;
+}
+.moment-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 13px;
+  border-top: 1px solid rgba(211, 173, 104, 0.1);
+}
+.moment-tags {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  overflow: hidden;
+}
+.moment-tags span { color: #978a74; font-size: 0.68rem; letter-spacing: 0.02em; white-space: nowrap; }
+.moment-tags span::before { content: "#"; margin-right: 2px; color: var(--ch-accent); opacity: 0.85; }
+.moment-more {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #d3b37c;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  transition: color 0.3s ease, gap 0.3s ease;
+}
+.moment-more svg { width: 13px; height: 13px; transition: transform 0.3s var(--ease); }
+.moment-card:hover .moment-more { color: var(--gold-bright); gap: 8px; }
+.moment-card:hover .moment-more svg { transform: translateX(2px); }
+
+/* ---------- 6. 古今回响（宣纸） ---------- */
+.echoes {
+  position: relative;
+  padding: 108px 0 116px;
+  overflow: hidden;
+  color: var(--paper-ink);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle at 12% 6%, rgba(166, 127, 72, 0.17), transparent 34%),
+    radial-gradient(circle at 92% 84%, rgba(151, 53, 38, 0.09), transparent 32%),
+    linear-gradient(180deg, #f0e7d5 0%, #ece2ce 48%, #e6dac3 100%);
+}
+.echoes::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(78, 58, 34, 0.035) 0 1px, transparent 1px 5px),
+    radial-gradient(ellipse at 50% 0%, rgba(255, 252, 240, 0.6), transparent 62%);
+  mix-blend-mode: multiply;
+}
+.echoes .container { position: relative; z-index: 1; }
+.echo-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: end;
+  gap: clamp(32px, 6vw, 88px);
+  margin-bottom: 50px;
+}
+.echoes .section-kicker { color: #8a3a2d; margin-bottom: 16px; }
+.echoes .section-kicker span { border-right-color: rgba(138, 58, 45, 0.32); color: #9f7c5e; }
+.echoes-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2rem, 4vw, 3.45rem);
+  line-height: 1.38;
+  letter-spacing: 0.025em;
+  color: #1f1811;
+}
+.echoes-title em {
+  position: relative;
+  display: inline-block;
+  color: var(--paper-red);
+  font-weight: 900;
+}
+.echoes-title em::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0.02em;
+  height: 0.1em;
+  background: linear-gradient(90deg, rgba(163, 50, 38, 0.7), rgba(163, 50, 38, 0.12));
+}
+.echoes-sub {
+  margin-top: 16px;
+  font-family: var(--font-kai);
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  color: #6f5d47;
+}
+.echo-head-right {
+  position: relative;
+  padding: 4px 0 4px 28px;
+  border-left: 1px solid rgba(92, 70, 44, 0.28);
+}
+.echo-head-right p { color: #5c4f3e; font-size: 0.93rem; line-height: 2.05; letter-spacing: 0.015em; }
+.seal-square {
+  position: absolute;
+  top: -18px; right: 0;
+  display: grid;
+  place-items: center;
+  width: 46px; height: 46px;
+  padding: 4px;
+  background: linear-gradient(145deg, #b23e30, #8f2a20);
+  color: #f6e3c2;
+  font-family: var(--font-kai);
+  font-size: 0.92rem;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  writing-mode: vertical-rl;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px rgba(255, 228, 185, 0.45), 0 6px 16px rgba(66, 34, 20, 0.22);
+  transform: rotate(4deg);
+  opacity: 0.95;
+}
+.echo-head-right { padding-right: 62px; }
+.echo-list { border-top: 1px solid rgba(33, 26, 18, 0.22); }
+.echo-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 92px minmax(0, 1fr);
+  align-items: center;
+  gap: 0;
+  padding: 38px 0;
+  border-bottom: 1px solid var(--paper-line);
+  isolation: isolate;
+}
+.echo-watermark {
+  position: absolute;
+  right: -12px; top: 50%;
+  z-index: -1;
+  transform: translateY(-50%);
+  font-family: var(--font-kai);
+  font-size: clamp(9rem, 16vw, 14rem);
+  line-height: 1;
+  color: rgba(33, 26, 18, 0.045);
+  pointer-events: none;
+  user-select: none;
+  transition: color 0.5s ease, transform 0.6s var(--ease);
+}
+.echo-row:hover .echo-watermark { color: rgba(163, 50, 38, 0.075); transform: translateY(-50%) scale(1.03); }
+.echo-side { min-width: 0; }
+.echo-ancient { padding-right: clamp(12px, 2.2vw, 32px); }
+.echo-modern { padding-left: clamp(12px, 2.2vw, 32px); }
+.echo-era {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: #76654f;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+}
+.echo-tag {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 28px; height: 28px;
+  border-radius: 3px;
+  font-family: var(--font-kai);
+  font-size: 0.98rem;
+  line-height: 1;
+}
+.echo-tag.ancient { background: #241d16; color: #ecdcbd; box-shadow: inset 0 0 0 1px rgba(236, 220, 189, 0.2); }
+.echo-tag.modern { background: linear-gradient(145deg, #b23e30, #8f2a20); color: #f8e8cb; box-shadow: inset 0 0 0 1px rgba(255, 226, 182, 0.4); }
+.echo-side h3 {
+  margin-bottom: 11px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.35rem, 2vw, 1.72rem);
+  line-height: 1.42;
+  letter-spacing: 0.02em;
+  color: #1f1811;
+}
+.echo-side h3 small {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-kai);
+  font-weight: 400;
+  font-size: 0.98rem;
+  letter-spacing: 0.08em;
+  color: #8b5a3d;
+}
+.echo-modern h3 small { color: var(--paper-red); }
+.echo-side p { color: var(--paper-muted); font-size: 0.91rem; line-height: 2; letter-spacing: 0.012em; }
+.echo-bridge {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  gap: 0;
+}
+.echo-bridge::before, .echo-bridge::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(163, 50, 38, 0.42));
+}
+.echo-bridge::after { background: linear-gradient(90deg, rgba(163, 50, 38, 0.42), transparent); }
+.echo-bridge span {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(163, 50, 38, 0.45);
+  background: var(--paper);
+  color: var(--paper-red);
+  font-family: var(--font-kai);
+  font-size: 1.08rem;
+  line-height: 1;
+  position: relative;
+  transition: background 0.35s ease, color 0.35s ease, transform 0.35s var(--ease), box-shadow 0.35s ease;
+}
+.echo-bridge span::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px dashed rgba(163, 50, 38, 0.25);
+  animation: spinSlow 24s linear infinite;
+}
+.echo-row:hover .echo-bridge span { background: var(--paper-red); color: #f7ead2; transform: scale(1.06); box-shadow: 0 6px 18px rgba(126, 38, 28, 0.22); }
+.echo-row:hover h3 { color: #3a1f16; }
+.echo-quote {
+  position: relative;
+  max-width: 760px;
+  margin: 78px auto 0;
+  padding: 0 24px;
+  text-align: center;
+}
+.echo-quote-mark {
+  display: block;
+  height: 44px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 5rem;
+  line-height: 1;
+  color: rgba(163, 50, 38, 0.45);
+}
+.echo-quote p {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.8rem, 3.6vw, 2.85rem);
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  color: #1f1811;
+}
+.echo-quote cite {
+  display: inline-block;
+  margin-top: 12px;
+  font-style: normal;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  letter-spacing: 0.16em;
+  color: #8a5c42;
+}
+.echo-quote footer {
+  max-width: 560px;
+  margin: 24px auto 0;
+  color: #5c4f3e;
+  font-size: 0.92rem;
+  line-height: 2;
+}
+.echo-quote footer span { display: block; color: #8a3a2d; font-family: var(--font-kai); font-size: 1.02rem; letter-spacing: 0.06em; margin-top: 3px; }
+
+/* ---------- 7. 此刻 / 页脚 ---------- */
+.now {
+  position: relative;
+  z-index: 1;
+  padding: 112px 0 100px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #070706;
+}
+#nowStars { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
+.now-glow {
+  position: absolute;
+  left: 50%; bottom: -460px;
+  width: 1300px; height: 800px;
+  transform: translateX(-50%);
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(239, 175, 94, 0.36) 0%, rgba(203, 91, 54, 0.2) 30%, rgba(92, 31, 18, 0.08) 55%, rgba(7, 7, 6, 0) 72%);
+}
+.now::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 220px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(7, 7, 6, 0.72) 55%, #070706 100%);
+}
+.now-inner { position: relative; z-index: 1; text-align: center; }
+.now-title {
+  margin: 14px 0 22px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.9rem, 7vw, 6.2rem);
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  color: #f5ebd8;
+  text-shadow: 0 16px 44px rgba(0, 0, 0, 0.5);
+}
+.now-title em {
+  display: inline-block;
+  background: linear-gradient(110deg, #fff1c8 0%, #edc47e 42%, #dc7550 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 10px 26px rgba(204, 93, 55, 0.2));
+}
+.now-lead {
+  max-width: 660px;
+  margin: 0 auto;
+  color: #c1b49f;
+  font-size: clamp(0.95rem, 1.08vw, 1.02rem);
+  line-height: 2.1;
+  letter-spacing: 0.02em;
+}
+.now-lead .lead-line { display: block; }
+.now-live {
+  display: grid;
+  grid-template-columns: 1.15fr 1.08fr 0.95fr;
+  max-width: 1020px;
+  margin: 44px auto 0;
+  overflow: hidden;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: rgba(16, 13, 10, 0.62);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+}
+.live-cell { position: relative; padding: 24px 28px 22px; min-width: 0; }
+.live-cell + .live-cell { border-left: 1px solid var(--line); }
+.live-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 11px;
+  color: var(--gold);
+  font-size: 0.69rem;
+  letter-spacing: 0.2em;
+}
+.live-label::before {
+  content: "";
+  width: 5px; height: 5px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--cinnabar);
+  box-shadow: 0 0 10px rgba(195, 66, 50, 0.8);
+}
+.live-date { color: var(--ivory); font-family: var(--font-display); font-weight: 600; font-size: 1.14rem; letter-spacing: 0.04em; line-height: 1.5; }
+.live-time {
+  margin-top: 2px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.7rem, 2.5vw, 2.1rem);
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  color: var(--gold-bright);
+  font-variant-numeric: tabular-nums;
+}
+.live-number {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.7rem, 2.5vw, 2.1rem);
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  color: var(--gold-bright);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.live-number small { margin-left: 5px; font-family: var(--font-body); font-weight: 400; font-size: 0.78rem; letter-spacing: 0.1em; color: var(--muted); }
+.live-next {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  color: var(--gold-bright);
+}
+.live-next em {
+  display: inline-block;
+  padding: 0 0.18em;
+  margin-left: 2px;
+  border-bottom: 2px solid var(--cinnabar);
+  font-family: var(--font-kai);
+  font-weight: 700;
+  color: #fff0cb;
+}
+.live-sub { margin-top: 9px; color: #978a75; font-size: 0.76rem; line-height: 1.8; letter-spacing: 0.03em; }
+.spark-area { position: relative; display: flex; flex-direction: column; align-items: center; gap: 13px; margin-top: 38px; }
+.spark-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 28px;
+  overflow: hidden;
+  border: 1px solid rgba(226, 180, 105, 0.48);
+  border-radius: 999px;
+  background: rgba(211, 173, 104, 0.08);
+  color: var(--gold-bright);
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  transition: transform 0.35s var(--ease), background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.spark-btn::before {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0;
+  left: -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 240, 205, 0.28), transparent);
+  transform: skewX(-20deg);
+  animation: shimmer 5.2s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes shimmer {
+  0%, 55% { left: -60%; }
+  85%, 100% { left: 130%; }
+}
+.spark-btn svg { width: 17px; height: 17px; position: relative; z-index: 1; color: #f7d99e; transition: transform 0.6s var(--ease); filter: drop-shadow(0 0 8px rgba(243, 214, 154, 0.5)); }
+.spark-btn span { position: relative; z-index: 1; }
+.spark-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(211, 173, 104, 0.15);
+  border-color: rgba(243, 214, 154, 0.78);
+  box-shadow: 0 0 34px rgba(211, 173, 104, 0.2), 0 10px 26px rgba(0, 0, 0, 0.3);
+}
+.spark-btn:hover svg { transform: rotate(72deg) scale(1.12); }
+.spark-btn:active { transform: translateY(0) scale(0.98); }
+.spark-count { color: #9d8f78; font-size: 0.78rem; letter-spacing: 0.06em; }
+.spark-count strong { margin: 0 2px; font-family: var(--font-display); font-size: 1.05rem; color: var(--gold-bright); }
+.spark-burst {
+  position: absolute;
+  width: 7px; height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: #ffe7b5;
+  box-shadow: 0 0 12px 3px rgba(255, 205, 130, 0.85);
+  animation: burstOut 0.9s var(--ease-out) forwards;
+  z-index: 20;
+}
+@keyframes burstOut {
+  0% { opacity: 1; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(var(--bx), var(--by)) scale(0.2); }
+}
+.now-sign {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 58px;
+}
+.sign-line { width: clamp(40px, 9vw, 110px); height: 1px; background: linear-gradient(90deg, transparent, rgba(211, 173, 104, 0.42)); }
+.sign-line:last-child { transform: rotate(180deg); }
+.sign-seal {
+  padding: 6px 12px;
+  border: 1px solid rgba(211, 173, 104, 0.34);
+  border-radius: 2px;
+  color: #c9b28a;
+  font-family: var(--font-kai);
+  font-size: 0.9rem;
+  letter-spacing: 0.26em;
+  padding-left: calc(12px + 0.26em);
+  background: rgba(211, 173, 104, 0.045);
+}
+
+.site-footer {
+  position: relative;
+  z-index: 2;
+  padding: 42px 0 30px;
+  background: #070706;
+  border-top: 1px solid var(--line);
+}
+.footer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px 32px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid rgba(211, 173, 104, 0.1);
+}
+.footer-brand .brand-seal { width: 34px; height: 34px; font-size: 21px; }
+.footer-brand .brand-text strong { font-size: 1rem; }
+.footer-motto {
+  flex: 1;
+  min-width: 240px;
+  text-align: center;
+  font-family: var(--font-kai);
+  font-size: 0.95rem;
+  letter-spacing: 0.14em;
+  color: #92846e;
+}
+.to-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  color: #bfae90;
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  transition: color 0.3s ease;
+}
+.to-top span { transition: transform 0.3s var(--ease); }
+.to-top:hover { color: var(--gold-bright); }
+.to-top:hover span { transform: translateY(-3px); }
+.sources { border-bottom: 1px solid rgba(211, 173, 104, 0.1); }
+.sources summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: 100%;
+  padding: 16px 0;
+  color: #a59780;
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  list-style: none;
+  transition: color 0.3s ease;
+}
+.sources summary::-webkit-details-marker { display: none; }
+.sources summary:hover { color: var(--gold-bright); }
+.sources-plus { display: inline-block; font-size: 0.9rem; line-height: 1; transition: transform 0.3s ease; }
+.sources[open] .sources-plus { transform: rotate(45deg); }
+.sources-body { padding: 2px 0 20px; color: #91846f; font-size: 0.8rem; line-height: 1.95; }
+.sources-body p { margin-bottom: 10px; max-width: 74em; }
+.sources-body li { position: relative; padding-left: 14px; margin-bottom: 4px; }
+.sources-body li::before { content: "·"; position: absolute; left: 2px; color: var(--gold); }
+.sources-body a { color: #c0ad8d; text-decoration: underline; text-decoration-color: rgba(192, 173, 141, 0.35); text-underline-offset: 3px; transition: color 0.25s ease; word-break: break-word; }
+.sources-body a:hover { color: var(--gold-bright); }
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding-top: 22px;
+  color: #7f725e;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+.footer-dot { margin: 0 8px; color: var(--gold-deep); }
+
+/* ---------- 8. 细读卷轴弹层 / Toast ---------- */
+.moment-dialog {
+  width: min(980px, calc(100vw - 40px));
+  max-width: none;
+  max-height: min(88vh, 880px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid rgba(211, 173, 104, 0.3);
+  border-radius: 5px;
+  background: #110e0b;
+  color: var(--ivory);
+  box-shadow: 0 44px 130px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+.moment-dialog[open] { display: flex; animation: dialogIn 0.42s var(--ease-out) both; }
+.moment-dialog::backdrop { background: rgba(4, 3, 2, 0.8); -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); animation: backdropIn 0.3s ease both; }
+@keyframes dialogIn {
+  from { opacity: 0; transform: translateY(18px) scale(0.975); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes backdropIn { from { opacity: 0; } to { opacity: 1; } }
+.dialog-shell { display: flex; flex-direction: column; width: 100%; max-height: min(88vh, 880px); min-height: 0; }
+.dialog-accent { flex: none; height: 3px; background: linear-gradient(90deg, var(--dlg-accent, var(--gold)) 0%, rgba(211, 173, 104, 0.35) 45%, transparent 100%); }
+.dialog-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px clamp(20px, 4vw, 36px);
+  border-bottom: 1px solid var(--line);
+  background: rgba(13, 10, 8, 0.62);
+}
+.dialog-meta { display: flex; align-items: center; gap: 11px; min-width: 0; color: #b6a689; font-size: 0.71rem; letter-spacing: 0.18em; }
+.dialog-meta > span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dialog-seal {
+  flex: none;
+  width: 26px; height: 26px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(211, 173, 104, 0.3);
+  border-color: color-mix(in srgb, var(--dlg-accent, var(--gold)) 48%, transparent);
+  border-radius: 50%;
+  color: var(--dlg-accent, var(--gold-bright));
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0;
+}
+.dialog-close {
+  flex: none;
+  width: 38px; height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: #d8cab2;
+  transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.3s var(--ease);
+}
+.dialog-close svg { width: 17px; height: 17px; }
+.dialog-close:hover { background: rgba(195, 66, 50, 0.22); border-color: rgba(226, 126, 102, 0.6); color: #fff2dd; transform: rotate(90deg); }
+.dialog-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(26px, 4.2vw, 46px) clamp(22px, 5vw, 54px) clamp(26px, 4vw, 40px);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(211, 173, 104, 0.4) transparent;
+}
+.dialog-grid {
+  display: grid;
+  grid-template-columns: minmax(160px, 220px) minmax(0, 1fr);
+  gap: clamp(26px, 4.2vw, 48px);
+  align-items: start;
+}
+.dialog-side { min-width: 0; position: sticky; top: 0; }
+.dlg-year {
+  margin-bottom: 14px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.05rem, 3.6vw, 3.05rem);
+  line-height: 1.16;
+  letter-spacing: 0.01em;
+  color: #f5dba7;
+  background: linear-gradient(160deg, #f9e3b7 0%, #e4ba73 55%, #bd8a4a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  overflow-wrap: anywhere;
+}
+.dlg-chapter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  margin-bottom: 10px;
+  border: 1px solid rgba(211, 173, 104, 0.3);
+  border-color: color-mix(in srgb, var(--dlg-accent, var(--gold)) 46%, transparent);
+  border-radius: 999px;
+  color: var(--dlg-accent, var(--gold));
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.09em;
+  line-height: 1.5;
+}
+.dlg-count { margin-top: 2px; color: #8f816b; font-size: 0.7rem; letter-spacing: 0.14em; }
+.dlg-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 20px; }
+.dlg-tags span {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: #b3a48c;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+}
+.dlg-ornament { display: flex; align-items: center; gap: 8px; margin-top: 28px; color: rgba(211, 173, 104, 0.5); }
+.dlg-ornament span { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(211, 173, 104, 0.35), transparent); }
+.dlg-ornament span:last-child { transform: rotate(180deg); }
+.dlg-ornament i { font-style: normal; font-size: 0.55rem; line-height: 1; }
+.dialog-main { min-width: 0; }
+.dlg-tagline {
+  margin-bottom: 7px;
+  font-family: var(--font-kai);
+  font-size: 1.06rem;
+  letter-spacing: 0.1em;
+  line-height: 1.6;
+  color: #e0bd7f;
+}
+.dlg-title {
+  margin-bottom: 20px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.65rem, 3vw, 2.3rem);
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: #f5ebd8;
+  text-wrap: balance;
+}
+.dlg-detail p { margin-bottom: 14px; color: #c6b9a3; font-size: 0.94rem; line-height: 2.05; letter-spacing: 0.015em; text-align: justify; }
+.dlg-detail p:last-child { margin-bottom: 0; }
+.dlg-detail p:first-child::first-letter {
+  float: left;
+  margin: 0.06em 0.12em 0 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2.7em;
+  line-height: 1;
+  color: var(--gold-bright);
+}
+.dlg-detail p.no-dropcap::first-letter {
+  float: none;
+  margin: 0;
+  font-family: inherit;
+  font-weight: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+.dlg-insight {
+  position: relative;
+  margin-top: 24px;
+  padding: 17px 20px 17px 22px;
+  border: 1px solid rgba(211, 173, 104, 0.16);
+  border-left: 2px solid var(--dlg-accent, var(--gold));
+  border-radius: 2px;
+  background: linear-gradient(135deg, rgba(211, 173, 104, 0.075), rgba(211, 173, 104, 0.015));
+}
+.insight-label {
+  display: inline-block;
+  margin-bottom: 7px;
+  color: var(--dlg-accent, var(--gold-bright));
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+}
+.dlg-insight p { color: #e3d5bd; font-size: 0.92rem; line-height: 1.95; letter-spacing: 0.02em; }
+.dlg-quote {
+  position: relative;
+  margin-top: 24px;
+  padding: 2px 0 2px 20px;
+  border-left: 1px solid rgba(211, 173, 104, 0.3);
+}
+.dlg-quote p {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  line-height: 1.85;
+  letter-spacing: 0.04em;
+  color: #ebd7b3;
+}
+.dlg-quote cite {
+  display: block;
+  margin-top: 8px;
+  font-style: normal;
+  color: #978972;
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  line-height: 1.7;
+}
+.dlg-quote p::before { content: "“"; color: rgba(211, 173, 104, 0.6); }
+.dlg-quote p::after { content: "”"; color: rgba(211, 173, 104, 0.6); }
+.dialog-nav {
+  flex: none;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px clamp(20px, 4vw, 36px);
+  border-top: 1px solid var(--line);
+  background: rgba(13, 10, 8, 0.72);
+}
+.dlg-nav-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.018);
+  transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s var(--ease);
+}
+.dlg-nav-btn.next { text-align: right; align-items: flex-end; }
+.dlg-nav-btn:hover { border-color: var(--line-strong); background: rgba(211, 173, 104, 0.07); transform: translateY(-2px); }
+.dlg-nav-dir { color: var(--gold); font-size: 0.69rem; letter-spacing: 0.14em; }
+.dlg-nav-name { max-width: 100%; color: #e7d9c1; font-family: var(--font-display); font-weight: 600; font-size: 0.9rem; letter-spacing: 0.03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 1500;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 12px 22px;
+  border: 1px solid rgba(211, 173, 104, 0.36);
+  border-radius: 999px;
+  background: rgba(16, 13, 10, 0.95);
+  color: #f1e0c4;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  line-height: 1.6;
+  text-align: center;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 14px);
+  transition: opacity 0.35s ease, transform 0.35s var(--ease), visibility 0.35s;
+  pointer-events: none;
+}
+.toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+/* ---------- 9. 响应式 ---------- */
+@media (min-width: 1440px) and (min-height: 720px) {
+  .hero-rail { display: block; }
+}
+@media (max-width: 1180px) {
+  .hero-inner { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); }
+  .dial-ring-text { font-size: 11px; }
+  .nav-links { gap: 24px; }
+  .pillars { gap: 12px; }
+  .pillar { padding: 24px 20px 22px; }
+  .live-cell { padding: 22px 22px 20px; }
+}
+@media (max-width: 1080px) {
+  .chapter-nav-inner { justify-content: flex-start; gap: 2px; padding: 0 12px; }
+  .chapter-nav button { flex: 0 0 auto; padding: 7px 10px; }
+  .moment-card { padding: 23px 24px 17px; }
+  .hero-dial { margin-right: 0; }
+}
+@media (max-width: 960px) {
+  :root { --header-h: 64px; --chapternav-h: 52px; }
+  .container { width: min(calc(100% - 40px), var(--container)); }
+  .container-wide { width: min(calc(100% - 40px), 1320px); }
+  .header-inner { width: calc(100% - 32px); gap: 12px; }
+  .brand-seal { width: 34px; height: 34px; font-size: 21px; }
+  .brand-text strong { font-size: 1rem; }
+  .brand-text small { font-size: 0.56rem; letter-spacing: 0.16em; }
+  .nav-links { display: none; }
+  .menu-toggle { display: grid; }
+  .sound-toggle { height: 34px; padding: 0 11px; }
+  .sound-label { display: none; }
+  .hero { --hero-pad-bottom: 78px; --dial-size: min(78vw, 360px); --sun-size: min(72vw, 330px); padding: calc(var(--header-h) + 30px) 0 var(--hero-pad-bottom); min-height: 0; }
+  .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .hero-copy { text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .hero-kicker { justify-content: center; margin-bottom: 20px; }
+  .hero-title-sub { margin-left: 0; justify-content: center; letter-spacing: 0.36em; padding-left: 0.36em; }
+  .hero-title-main { justify-content: center; margin: 12px 0 0; gap: 14px; }
+  .hero-guo { font-size: clamp(6.4rem, 23vw, 10rem); }
+  .hero-seal { width: clamp(40px, 7.2vw, 52px); font-size: clamp(1rem, 2.8vw, 1.25rem); margin-bottom: clamp(9px, 2vw, 16px); }
+  .hero-lead { margin-top: 22px; font-size: 0.96rem; line-height: 2; }
+  .hero-actions { justify-content: center; margin-top: 26px; }
+  .hero-stats { justify-content: center; margin-top: 32px; gap: 22px; }
+  .hero-stats > div + div { padding-left: 22px; }
+  .hero-stats dt { font-size: 1.65rem; }
+  .hero-stats dd { font-size: 0.65rem; letter-spacing: 0.12em; }
+  .hero-dial { width: var(--dial-size); justify-self: center; margin: 6px auto 0; }
+  .dial-node { width: 32px; height: 32px; font-size: 0.74rem; }
+  .dial-label { font-size: 10px; letter-spacing: 0.1em; padding-left: 0.1em; }
+  .dial-eyebrow { font-size: 8px; }
+  .dial-seal { font-size: clamp(2rem, 7vw, 2.6rem); }
+  .dial-caption { font-size: 9px; }
+  .dial-years { font-size: 7.5px; }
+  .dial-ring-text { font-size: 11px; }
+  .hero-sun {
+    top: auto;
+    bottom: calc(var(--hero-pad-bottom) + var(--dial-size) * 0.5 - var(--sun-size) * 0.5);
+    right: 50%;
+    width: var(--sun-size);
+    transform: translateX(50%);
+    opacity: 0.8;
+    animation-name: sunBreathM;
+  }
+  @keyframes sunBreathM {
+    from { transform: translateX(50%) scale(1); opacity: 0.78; }
+    to { transform: translateX(50%) scale(1.035); opacity: 0.9; }
+  }
+  .hero-mountains { height: 300px; }
+  .hero-vignette { background: linear-gradient(180deg, rgba(7, 6, 5, 0.45) 0%, transparent 25%, transparent 68%, rgba(11, 9, 7, 0.95) 100%); }
+  .scroll-cue { display: none; }
+  .hero-rail { display: none; }
+
+  .preface { padding: 82px 0 86px; }
+  .preface-grid { grid-template-columns: 1fr; gap: 4px; }
+  .preface-aside { position: static; display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  .preface-aside .section-kicker { margin-bottom: 0; }
+  .vertical-quote, .aside-index { display: none; }
+  .preface-statement { margin-bottom: 22px; font-size: clamp(1.8rem, 7.2vw, 2.7rem); }
+  .preface-lead p { font-size: 0.94rem; line-height: 2; }
+  .pillars { grid-template-columns: 1fr; margin-top: 32px; gap: 12px; }
+  .pillar { padding: 22px 22px 21px; display: grid; grid-template-columns: auto 1fr; column-gap: 16px; align-items: start; }
+  .pillar-no { grid-column: 1 / -1; }
+  .pillar h3 { grid-column: 1; margin: 10px 0 0; white-space: nowrap; }
+  .pillar h3 span { margin-top: 4px; }
+  .pillar p { grid-column: 2; grid-row: 2 / span 2; margin-top: 11px; font-size: 0.85rem; line-height: 1.85; }
+  .pillar-char { font-size: 6.4rem; top: -14px; right: 2px; }
+  .preface-sign { margin-top: 26px; font-size: .95rem; }
+
+  .timeline-section { padding-bottom: 54px; }
+  .timeline-masthead { padding-top: 78px; }
+  .timeline-title { font-size: clamp(1.9rem, 6.8vw, 2.7rem); }
+  .timeline-desc { font-size: 0.9rem; }
+  .chapter-nav { margin-top: 26px; }
+  .chapter-nav-inner { height: var(--chapternav-h); padding: 0 10px; }
+  .chapter-nav button { font-size: 0.73rem; padding: 7px 9px; gap: 6px; }
+  .chapter-nav button i { width: 23px; height: 23px; font-size: 0.66rem; }
+  .timeline-body { width: calc(100% - 20px); }
+  .timeline-rail { left: 30px; transform: none; }
+  .chapter-head {
+    max-width: none;
+    margin: 20px 0 28px;
+    padding: 32px 10px 24px 58px;
+    text-align: left;
+    background: linear-gradient(90deg, #0b0907 0%, #0b0907 86%, rgba(11, 9, 7, 0) 100%);
+  }
+  .chapter-head::before { left: 30px; top: 6px; height: 22px; }
+  .chapter-meta { justify-content: flex-start; gap: 8px 10px; font-size: 0.66rem; letter-spacing: 0.14em; }
+  .chapter-en { display: none; }
+  .chapter-motto::before { margin-right: 7px; }
+  .chapter-title { margin: 13px 0 10px; padding-left: 0; font-size: clamp(2.1rem, 8.8vw, 2.95rem); letter-spacing: 0.1em; }
+  .chapter-years { margin-bottom: 13px; letter-spacing: 0.08em; font-size: 0.78rem; line-height: 1.7; }
+  .chapter-lead { margin: 0; max-width: none; font-size: 0.9rem; line-height: 1.95; }
+  .chapter-count { margin-top: 14px; font-size: 0.64rem; }
+  .chapter-watermark { left: auto; right: 4px; top: 8px; transform: none; font-size: 8.8rem; opacity: 0.045; }
+  .moment-list { gap: 22px; margin-bottom: 26px; }
+  .moment { display: block; padding-left: 54px; }
+  .moment::before { display: none; }
+  .moment.reveal[data-side="left"], .moment.reveal[data-side="right"] { transform: translate3d(0, 24px, 0); }
+  .moment-node { position: absolute; left: 30px; top: 35px; transform: translateX(-50%); width: 32px; height: 32px; }
+  .moment-node::before { width: 10px; height: 10px; box-shadow: 0 0 0 4px var(--ink), 0 0 0 5px rgba(211, 173, 104, 0.3), 0 0 16px var(--ch-accent); }
+  .moment-node::after { width: 24px; height: 24px; }
+  .moment-card { padding: 21px 20px 16px; }
+  .moment-top { margin-bottom: 9px; gap: 8px; }
+  .moment-year { font-size: clamp(1.45rem, 6vw, 1.8rem); }
+  .moment-tag { font-size: 0.62rem; padding: 3px 8px; letter-spacing: 0.08em; }
+  .moment-name { font-size: clamp(1.2rem, 5vw, 1.42rem); }
+  .moment-tagline { font-size: 0.96rem; letter-spacing: 0.06em; margin-bottom: 10px; }
+  .moment-summary { -webkit-line-clamp: 4; font-size: 0.86rem; line-height: 1.88; margin-bottom: 14px; }
+  .moment-foot { padding-top: 11px; gap: 8px; }
+  .moment-tags { gap: 8px; }
+  .moment-tags span { font-size: 0.64rem; }
+  .moment-tags span:nth-child(n + 3) { display: none; }
+  .moment-more { font-size: 0.66rem; }
+  .chapter:last-child .moment-list { margin-bottom: 10px; }
+
+  .echoes { padding: 76px 0 82px; }
+  .echo-head { grid-template-columns: 1fr; gap: 26px; margin-bottom: 34px; }
+  .echoes-title { font-size: clamp(1.85rem, 7vw, 2.65rem); }
+  .echoes-sub { font-size: 1.02rem; }
+  .echo-head-right { padding: 20px 0 0; border-left: 0; border-top: 1px solid rgba(92, 70, 44, 0.26); padding-right: 56px; }
+  .seal-square { top: 16px; right: 0; width: 40px; height: 40px; font-size: 0.82rem; }
+  .echo-head-right p { font-size: 0.9rem; line-height: 2; }
+  .echo-row { grid-template-columns: 1fr; padding: 26px 0 28px; gap: 0; }
+  .echo-ancient { padding-right: 0; }
+  .echo-modern { padding-left: 0; }
+  .echo-bridge { align-self: auto; justify-content: flex-start; gap: 0; height: 46px; width: 100%; }
+  .echo-bridge::before { flex: none; width: 26px; background: linear-gradient(90deg, transparent, rgba(163, 50, 38, 0.42)); }
+  .echo-bridge::after { flex: 1; }
+  .echo-bridge span { width: 30px; height: 30px; font-size: 0.94rem; }
+  .echo-era { margin-bottom: 9px; font-size: 0.68rem; }
+  .echo-tag { width: 25px; height: 25px; font-size: 0.88rem; }
+  .echo-side h3 { font-size: clamp(1.28rem, 5.2vw, 1.55rem); margin-bottom: 8px; }
+  .echo-side h3 small { font-size: 0.9rem; margin-top: 2px; }
+  .echo-side p { font-size: 0.88rem; line-height: 1.95; }
+  .echo-watermark { right: -4px; font-size: 9rem; }
+  .echo-quote { margin-top: 48px; padding: 0 6px; }
+  .echo-quote p { font-size: clamp(1.6rem, 6.4vw, 2.2rem); letter-spacing: 0.08em; }
+  .echo-quote-mark { height: 36px; font-size: 4.2rem; }
+  .echo-quote footer { font-size: 0.86rem; }
+
+  .now { padding: 80px 0 74px; }
+  .now-title { font-size: clamp(2.55rem, 11vw, 4.4rem); margin: 12px 0 18px; }
+  .now-lead { font-size: 0.93rem; line-height: 2; }
+  .now-live { grid-template-columns: 1fr 1fr; margin-top: 30px; }
+  .live-cell { padding: 20px 20px 18px; }
+  .live-clock-cell { grid-column: 1 / -1; border-bottom: 1px solid var(--line); }
+  .live-cell + .live-cell { border-left: 0; }
+  .live-cell:nth-child(2) { border-right: 1px solid var(--line); }
+  .live-date { font-size: 1.05rem; }
+  .live-time, .live-number { font-size: 1.75rem; }
+  .live-next { font-size: 1.55rem; }
+  .live-sub { font-size: 0.72rem; margin-top: 6px; }
+  .spark-area { margin-top: 30px; }
+  .now-sign { margin-top: 42px; }
+  .site-footer { padding: 32px 0 26px; }
+  .footer-top { flex-direction: column; align-items: flex-start; gap: 16px; padding-bottom: 20px; }
+  .footer-motto { text-align: left; min-width: 0; font-size: 0.88rem; letter-spacing: 0.08em; line-height: 1.85; }
+  .to-top { position: absolute; right: 20px; top: 36px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: 6px; padding-top: 18px; font-size: 0.68rem; }
+  .sources-body { font-size: 0.76rem; }
+
+  .moment-dialog { width: calc(100vw - 20px); max-height: 90vh; max-height: 90dvh; }
+  .dialog-shell { max-height: 90vh; max-height: 90dvh; }
+  .dialog-meta { font-size: 0.66rem; letter-spacing: 0.12em; gap: 8px; }
+  .dialog-head { padding: 12px 16px; }
+  .dialog-close { width: 34px; height: 34px; }
+  .dialog-body { padding: 22px 20px 26px; }
+  .dialog-grid { grid-template-columns: 1fr; gap: 20px; }
+  .dialog-side { position: static; display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; }
+  .dlg-year { grid-row: 1 / span 2; margin: 0; font-size: clamp(1.85rem, 9vw, 2.5rem); }
+  .dlg-chapter { justify-self: start; margin-bottom: 5px; font-size: 0.72rem; padding: 4px 10px; }
+  .dlg-count { margin: 0; font-size: 0.66rem; }
+  .dlg-tags { grid-column: 1 / -1; margin-top: 12px; gap: 6px; }
+  .dlg-tags span { padding: 3px 9px; font-size: 0.66rem; }
+  .dlg-ornament { display: none; }
+  .dlg-tagline { font-size: 0.98rem; margin-bottom: 5px; }
+  .dlg-title { font-size: clamp(1.5rem, 6.2vw, 1.95rem); margin-bottom: 15px; }
+  .dlg-detail p { font-size: 0.9rem; line-height: 1.95; text-align: left; margin-bottom: 12px; }
+  .dlg-insight { margin-top: 18px; padding: 14px 15px 14px 17px; }
+  .dlg-insight p { font-size: 0.88rem; line-height: 1.9; }
+  .dlg-quote { margin-top: 18px; padding-left: 16px; }
+  .dlg-quote p { font-size: 1.02rem; line-height: 1.8; }
+  .dlg-quote cite { font-size: 0.72rem; }
+  .dialog-nav { padding: 10px 14px; gap: 8px; }
+  .dlg-nav-btn { padding: 8px 10px; }
+  .dlg-nav-name { font-size: 0.82rem; }
+  .dlg-nav-dir { font-size: 0.65rem; }
+}
+@media (max-width: 560px) {
+  .container { width: calc(100% - 32px); }
+  .container-wide { width: calc(100% - 32px); }
+  .kicker-en { display: none; }
+  .hero { --hero-pad-bottom: 46px; --dial-size: min(72vw, 286px); --sun-size: min(70vw, 286px); padding-top: calc(var(--header-h) + 18px); padding-bottom: var(--hero-pad-bottom); }
+  .hero-kicker { margin-bottom: 14px; font-size: 0.7rem; letter-spacing: 0.18em; }
+  .hero-guo { font-size: clamp(6rem, 28vw, 9rem); }
+  .hero-lead { font-size: 0.92rem; max-width: 24em; margin-top: 16px; }
+  .btn { min-height: 46px; padding: 11px 22px; font-size: 0.82rem; }
+  .hero-actions { margin-top: 20px; }
+  .hero-stats { gap: 14px; margin-top: 24px; }
+  .hero-stats > div + div { padding-left: 14px; }
+  .hero-stats dt { font-size: 1.5rem; }
+  .hero-stats dd { font-size: 0.6rem; letter-spacing: 0.06em; }
+  .hero-dial { width: var(--dial-size); margin-top: 0; }
+  .dial-node { width: 30px; height: 30px; font-size: 0.7rem; }
+  .dial-label { font-size: 9.5px; }
+  .dial-seal { font-size: 2.25rem; }
+  .dial-years { font-size: 7px; }
+
+  .preface-statement { font-size: clamp(1.5rem, 6.9vw, 2.1rem); }
+  .pillar { grid-template-columns: 1fr; }
+  .pillar h3 { margin-top: 10px; }
+  .pillar p { grid-column: 1; grid-row: auto; margin-top: 9px; }
+  .pillar-char { font-size: 5.5rem; top: -8px; }
+
+  .timeline-title { font-size: 1.8rem; letter-spacing: 0.04em; }
+  .timeline-desc { font-size: 0.86rem; padding: 0 4px; }
+  .timeline-masthead { padding-top: 68px; }
+  .moment-card { padding: 18px 16px 14px; }
+  .moment { padding-left: 46px; }
+  .moment-node { left: 24px; top: 32px; }
+  .timeline-rail { left: 24px; }
+  .chapter-head { padding-left: 46px; padding-right: 4px; }
+  .chapter-head::before { left: 24px; }
+  .chapter-title { font-size: clamp(1.95rem, 9.2vw, 2.5rem); }
+  .chapter-watermark { font-size: 7.4rem; right: -2px; }
+  .moment-top { flex-wrap: wrap; justify-content: flex-start; gap: 6px 8px; }
+  .moment-tag { margin-left: auto; }
+  .moment-year { font-size: 1.6rem; }
+  .moment-name { font-size: 1.22rem; }
+  .moment-summary { font-size: 0.84rem; }
+  .moment-foot { flex-wrap: wrap; gap: 6px 10px; }
+  .moment-tags span:nth-child(2) { display: none; }
+  .moment-more { margin-left: auto; }
+
+  .echoes-title { font-size: 1.72rem; line-height: 1.42; }
+  .echoes-title br { display: none; }
+  .echo-side h3 { font-size: 1.3rem; }
+  .echo-watermark { font-size: 7.4rem; }
+
+  .now-live { grid-template-columns: 1fr; }
+  .live-clock-cell { grid-column: auto; }
+  .live-cell + .live-cell { border-left: 0; border-top: 1px solid var(--line); }
+  .live-cell:nth-child(2) { border-right: 0; }
+  .live-cell { padding: 18px 18px 16px; }
+  .now-title { font-size: clamp(2.35rem, 12vw, 3.2rem); }
+  .spark-btn { padding: 11px 22px; font-size: 0.82rem; }
+  .footer-bottom { font-size: 0.64rem; letter-spacing: 0.04em; }
+  .dialog-body { padding: 18px 16px 22px; }
+  .dlg-title { font-size: 1.42rem; }
+  .dlg-nav-name { font-size: 0.78rem; }
+}
+
+/* 减少动态效果 */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal, .moment.reveal[data-side="left"], .moment.reveal[data-side="right"] { opacity: 1 !important; transform: none !important; }
+  .spark-btn::before { display: none; }
+  .scroll-cue i::after { display: none; }
+}
+
+/* 打印 */
+@media print {
+  .site-header, .mobile-menu, .scroll-progress, .chapter-nav, .hero-dial, .hero-bg, .scroll-cue, .spark-area, .toast, .moment-dialog, .sources, .to-top { display: none !important; }
+  html, body { background: #fff !important; color: #111 !important; }
+  .hero, .preface, .timeline-section, .now, .site-footer { background: #fff !important; color: #111 !important; }
+  .reveal, .moment.reveal[data-side="left"], .moment.reveal[data-side="right"] { opacity: 1 !important; transform: none !important; }
+  .moment { display: block; padding-left: 0; break-inside: avoid; }
+  .moment-node, .moment::before, .timeline-rail { display: none; }
+  .moment-card { background: #fff !important; color: #111 !important; border-color: #bbb !important; box-shadow: none !important; }
+  .moment-name, .moment-year, .moment-card .moment-summary, .hero-stats dt { color: #111 !important; -webkit-text-fill-color: #111 !important; }
+}
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#preface">跳至正文</a>
+<div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+<!-- ===================== 顶栏 ===================== -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="brand" href="#top" aria-label="国运时刻 · 回到卷首">
+      <span class="brand-seal" aria-hidden="true">國</span>
+      <span class="brand-text"><strong>国运时刻</strong><small>上下五千年 · 文明长卷</small></span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#timeline">五千年长卷</a>
+      <a href="#echoes">古今回响</a>
+      <a href="#now">此刻</a>
+    </nav>
+    <div class="header-actions">
+      <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" aria-label="开启氛围声景：听见长河">
+        <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="sound-label">听见长河</span>
+      </button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="打开目录">
+        <span class="menu-bars" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== 移动端目录 ===================== -->
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <div class="mobile-menu-inner">
+    <nav class="mobile-nav" aria-label="移动端导航">
+      <a class="mm-link" href="#timeline"><span>01</span>五千年长卷</a>
+      <a class="mm-link" href="#echoes"><span>02</span>古今回响</a>
+      <a class="mm-link" href="#now"><span>03</span>此刻 · 点亮星火</a>
+    </nav>
+    <div class="mm-chapters">
+      <p class="mm-label">八卷 · 四十五刻</p>
+      <div class="mm-chapter-grid" id="mmChapters"></div>
+    </div>
+    <p class="mm-foot">上下五千年 · 不过序章</p>
+  </div>
+</div>
+
+<main id="main">
+  <!-- ===================== 首屏 ===================== -->
+  <section class="hero" id="top" aria-label="卷首 · 国运时刻">
+    <div class="hero-bg" aria-hidden="true">
+      <canvas id="heroStars"></canvas>
+      <div class="hero-sun"></div>
+      <svg class="hero-mountains" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <linearGradient id="mFar" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#53625f"/><stop offset=".55" stop-color="#263432"/><stop offset="1" stop-color="#141b1a"/>
+          </linearGradient>
+          <linearGradient id="mMid" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#223534"/><stop offset=".58" stop-color="#111b1b"/><stop offset="1" stop-color="#0c1010"/>
+          </linearGradient>
+          <linearGradient id="mNear" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#141311"/><stop offset="1" stop-color="#080706"/>
+          </linearGradient>
+          <linearGradient id="ridgeGold" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#f3d69a" stop-opacity="0"/><stop offset=".28" stop-color="#f3d69a" stop-opacity=".7"/><stop offset=".68" stop-color="#e0ae64" stop-opacity=".45"/><stop offset="1" stop-color="#f3d69a" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="streamGold" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#f3d69a" stop-opacity="0"/><stop offset=".2" stop-color="#f3d69a" stop-opacity=".55"/><stop offset=".55" stop-color="#e7b66d" stop-opacity=".35"/><stop offset="1" stop-color="#f3d69a" stop-opacity="0"/>
+          </linearGradient>
+          <filter id="mistBlur" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="20"/></filter>
+        </defs>
+        <!-- 远山 -->
+        <path d="M0 380 L0 322 C52 308 102 286 156 256 C202 230 232 264 274 244 C318 223 352 262 398 292 C446 323 482 300 528 270 C572 242 612 286 662 318 C712 350 752 312 804 282 C852 254 886 296 934 328 C978 357 1014 334 1060 302 C1104 271 1142 310 1190 340 C1238 370 1278 322 1328 292 C1376 263 1410 296 1440 312 L1440 560 L0 560 Z" fill="url(#mFar)" opacity=".82"/>
+        <!-- 中景山 -->
+        <path d="M0 442 C44 430 82 390 132 366 C178 344 208 386 250 406 C300 430 334 384 384 352 C428 324 462 356 508 398 C554 440 598 410 648 370 C694 334 732 366 776 406 C822 448 866 420 914 380 C960 342 1000 376 1042 414 C1090 456 1128 428 1178 386 C1222 348 1264 386 1312 420 C1360 452 1406 418 1440 394 L1440 560 L0 560 Z" fill="url(#mMid)"/>
+        <!-- 山脊鎏金 -->
+        <path d="M250 406 C300 430 334 384 384 352 C428 324 462 356 508 398 C554 440 598 410 648 370 C694 334 732 366 776 406 C822 448 866 420 914 380 C960 342 1000 376 1042 414 C1090 456 1128 428 1178 386 C1222 348 1264 386 1312 420" fill="none" stroke="url(#ridgeGold)" stroke-width="1.6" opacity=".6"/>
+        <!-- 雾霭 -->
+        <ellipse cx="410" cy="478" rx="380" ry="30" fill="#e8c48c" opacity=".10" filter="url(#mistBlur)"/>
+        <ellipse cx="1090" cy="450" rx="320" ry="24" fill="#f0ca8e" opacity=".11" filter="url(#mistBlur)"/>
+        <!-- 近景山 -->
+        <path d="M0 526 C72 508 128 474 198 482 C268 490 306 518 378 506 C456 493 500 460 574 472 C648 484 690 516 770 510 C848 504 898 474 978 486 C1056 498 1110 526 1190 514 C1268 502 1338 476 1440 492 L1440 560 L0 560 Z" fill="url(#mNear)"/>
+        <!-- 长河 -->
+        <path d="M0 549 C220 522 336 562 560 537 C782 512 944 550 1112 528 C1262 508 1342 492 1440 504" fill="none" stroke="url(#streamGold)" stroke-width="2.2" opacity=".8"/>
+        <path d="M0 557 C230 533 356 570 580 546 C800 522 960 558 1132 537 C1280 519 1360 503 1440 512" fill="none" stroke="url(#streamGold)" stroke-width="1" opacity=".45"/>
+        <!-- 飞鸟 -->
+        <g fill="none" stroke="#e9c98e" stroke-width="1.5" stroke-linecap="round" opacity=".55">
+          <path d="M910 182 q8 -8 16 0 q8 -8 16 0"/>
+          <path d="M953 164 q6 -6 12 0 q6 -6 12 0"/>
+          <path d="M984 190 q5 -5 10 0 q5 -5 10 0"/>
+          <path d="M870 205 q4 -4 8 0 q4 -4 8 0"/>
+        </g>
+      </svg>
+      <div class="hero-mist mist-one"></div>
+      <div class="hero-mist mist-two"></div>
+      <div class="hero-vignette"></div>
+    </div>
+
+    <div class="hero-rail hero-rail-left" aria-hidden="true">为天地立心 · 为生民立命</div>
+    <div class="hero-rail hero-rail-right" aria-hidden="true">为往圣继绝学 · 为万世开太平</div>
+
+    <div class="hero-inner container-wide">
+      <div class="hero-copy">
+        <p class="hero-kicker"><span class="kicker-dot"></span>华夏文明 · 国运长卷<span class="kicker-en">THE LONG SCROLL OF CHINA</span></p>
+        <h1 class="hero-title">
+          <span class="hero-title-sub"><i></i>上下五千年</span>
+          <span class="hero-title-main">
+            <span class="hero-guo">国运</span>
+            <span class="hero-seal" aria-label="时刻"><span>时</span><span>刻</span></span>
+          </span>
+        </h1>
+        <p class="hero-lead">从文明初曙到民族复兴，在五千年从未断流的长河里，读懂一个文明<em>何以生生不息</em>。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#timeline">
+            <span>展开长卷</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m0 0l-6-6m6 6l6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#echoes"><span>古今回响</span><i class="btn-arrow" aria-hidden="true">→</i></a>
+        </div>
+        <dl class="hero-stats">
+          <div><dt>5000<sup>+</sup></dt><dd>年文明长河</dd></div>
+          <div><dt id="statMoments">45</dt><dd>个国运时刻</dd></div>
+          <div><dt id="statChapters">8</dt><dd>卷历史篇章</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero-dial" id="heroDial" aria-label="八卷星盘导览">
+        <svg class="dial-art" viewBox="0 0 520 520" aria-hidden="true">
+          <defs>
+            <radialGradient id="dialGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#f3d69a" stop-opacity=".18"/><stop offset=".62" stop-color="#d9a35a" stop-opacity=".07"/><stop offset="1" stop-color="#d9a35a" stop-opacity="0"/>
+            </radialGradient>
+            <path id="dialTextPath" d="M 260,260 m -226,0 a 226,226 0 1,1 452,0 a 226,226 0 1,1 -452,0"/>
+          </defs>
+          <circle cx="260" cy="260" r="252" fill="url(#dialGlow)"/>
+          <g class="dial-spin">
+            <circle cx="260" cy="260" r="248" fill="none" stroke="rgba(243,214,154,.36)" stroke-width="1"/>
+            <circle cx="260" cy="260" r="240" fill="none" stroke="rgba(243,214,154,.26)" stroke-width="1" stroke-dasharray="1 7"/>
+            <text class="dial-ring-text"><textPath href="#dialTextPath" startOffset="0" textLength="1385" lengthAdjust="spacing">天下兴亡 匹夫有责 · 为天地立心 为生民立命 · 为往圣继绝学 为万世开太平 · 苟利国家生死以 岂因祸福避趋之 · 周虽旧邦 其命维新 · 路漫漫其修远兮 吾将上下而求索 ·</textPath></text>
+          </g>
+          <g class="dial-spin-reverse">
+            <circle cx="260" cy="260" r="214" fill="none" stroke="rgba(243,214,154,.32)" stroke-width="7" stroke-dasharray="1.5 16"/>
+            <circle cx="260" cy="260" r="127" fill="none" stroke="rgba(224,86,63,.42)" stroke-width="1" stroke-dasharray="2 8"/>
+          </g>
+          <circle cx="260" cy="260" r="208" fill="none" stroke="rgba(243,214,154,.34)" stroke-width="1.2"/>
+          <circle cx="260" cy="260" r="198" fill="none" stroke="rgba(243,214,154,.12)" stroke-width="1"/>
+          <g stroke="rgba(243,214,154,.13)" stroke-width="1">
+            <line x1="260" y1="20" x2="260" y2="500"/><line x1="20" y1="260" x2="500" y2="260"/>
+            <line x1="90" y1="90" x2="430" y2="430"/><line x1="430" y1="90" x2="90" y2="430"/>
+          </g>
+          <circle cx="260" cy="260" r="100" fill="rgba(10,8,6,.55)" stroke="rgba(243,214,154,.2)" stroke-width="1"/>
+        </svg>
+        <div class="dial-labels" id="dialLabels" aria-hidden="true"></div>
+        <div class="dial-nodes" id="dialNodes"></div>
+        <div class="dial-center">
+          <span class="dial-eyebrow">上下五千年</span>
+          <strong class="dial-seal">国运</strong>
+          <span class="dial-caption" id="dialCaption">八卷 · 四十五刻</span>
+          <span class="dial-years" id="dialYears">上下五千年 · 国运时刻</span>
+        </div>
+      </div>
+    </div>
+
+    <a class="scroll-cue" href="#preface" aria-label="向下展卷，阅读卷首语">
+      <span>向下展卷</span><i></i>
+    </a>
+  </section>
+
+  <!-- ===================== 卷首语 ===================== -->
+  <section class="preface" id="preface" aria-labelledby="prefaceHeading">
+    <div class="preface-orbit" aria-hidden="true"></div>
+    <div class="container preface-grid">
+      <aside class="preface-aside reveal">
+        <p class="section-kicker"><span>PREFACE</span> 卷首语</p>
+        <blockquote class="vertical-quote">
+          <p>以古为镜，可以知兴替。</p>
+          <cite>《旧唐书·魏徵传》</cite>
+        </blockquote>
+      </aside>
+      <div class="preface-main">
+        <h2 class="preface-statement reveal" id="prefaceHeading">国运，<br>从来不是一句抽象的<span>气运</span>。</h2>
+        <div class="preface-lead reveal">
+          <p>它是<strong>良渚陶火</strong>里的第一缕炊烟，是<strong>百家争鸣</strong>时思想撞出的星火，是<strong>丝绸之路</strong>上的驼铃与孤烟，是近代风雨里不肯低下的头颅，也是今天每一个普通人认真生活的模样。</p>
+          <p>五千年间，王朝更替、潮起潮落，而<strong>文明的根脉从未断绝</strong>。所谓国运，不过是一代代人在关键时刻作出的选择，是千千万万个“我”汇成的“我们”。</p>
+        </div>
+        <div class="pillars">
+          <article class="pillar reveal" style="--delay:.05s">
+            <span class="pillar-char" aria-hidden="true">根</span>
+            <span class="pillar-no">其一 · ROOTS</span>
+            <h3>根脉<span>从未断流</span></h3>
+            <p>汉字、礼乐、家国情怀，在一次次王朝更替与外来冲击中延续、更新。文脉不断，则文明有根。</p>
+          </article>
+          <article class="pillar reveal" style="--delay:.15s">
+            <span class="pillar-char" aria-hidden="true">变</span>
+            <span class="pillar-no">其二 · RENEWAL</span>
+            <h3>求索<span>穷则思变</span></h3>
+            <p>从商鞅变法到改革开放，从《天工开物》到科技自立，在危机中寻找新生，在改变中守住根本。</p>
+          </article>
+          <article class="pillar reveal" style="--delay:.25s">
+            <span class="pillar-char" aria-hidden="true">和</span>
+            <span class="pillar-no">其三 · HARMONY</span>
+            <h3>胸怀<span>天下为公</span></h3>
+            <p>从“协和万邦”到“人类命运共同体”，把自身命运与世界相连。大道之行，天下为公。</p>
+          </article>
+        </div>
+        <p class="preface-sign reveal"><span></span>五千年的答案，写在每一次选择里。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 五千年长卷 ===================== -->
+  <section class="timeline-section" id="timeline" aria-labelledby="timelineHeading">
+    <div class="container timeline-masthead">
+      <p class="section-kicker center reveal"><span>THE SCROLL</span> 五千年长卷</p>
+      <h2 class="timeline-title reveal" id="timelineHeading">一条奔流五千年的长河</h2>
+      <p class="timeline-desc reveal">八卷兴替，四十五个关键时刻。循着时间的河，看一个文明如何走过风雨、走向新生。</p>
+      <p class="timeline-tip reveal"><span class="tip-dot"></span>点击任意卡片，展开细读</p>
+    </div>
+
+    <nav class="chapter-nav" id="chapterNav" aria-label="章节导览">
+      <div class="chapter-nav-inner" id="chapterNavInner"></div>
+    </nav>
+
+    <div class="timeline-body" id="timelineBody">
+      <div class="timeline-rail" aria-hidden="true"><span class="timeline-rail-fill" id="railFill"></span></div>
+      <div id="timelineChapters"></div>
+    </div>
+  </section>
+
+  <!-- ===================== 古今回响 ===================== -->
+  <section class="echoes" id="echoes" aria-labelledby="echoesHeading">
+    <div class="container">
+      <header class="echo-head">
+        <div class="echo-head-left reveal">
+          <p class="section-kicker"><span>ECHOES</span> 古今回响</p>
+          <h2 class="echoes-title" id="echoesHeading">五千年，我们一直在回答<br><em>同一个问题</em></h2>
+          <p class="echoes-sub">怎样让这片土地上的人，生活得更好？</p>
+        </div>
+        <div class="echo-head-right reveal" style="--delay:.12s">
+          <span class="seal-square" aria-hidden="true">回响</span>
+          <p>古人把答案写进山河、器物与制度；今天的人，仍在用新的方式续写。变的是技术与时代，不变的是对美好生活的向往、对天下大同的追求。</p>
+        </div>
+      </header>
+
+      <div class="echo-list">
+        <article class="echo-row reveal">
+          <span class="echo-watermark" aria-hidden="true">水</span>
+          <div class="echo-side echo-ancient">
+            <div class="echo-era"><span class="echo-tag ancient">古</span><span>约前256年 · 战国</span></div>
+            <h3>都江堰 <small>李冰父子治水</small></h3>
+            <p>“深淘滩，低作堰。”李冰父子主持修建的都江堰，无坝引水、分水排沙，使成都平原成为“水旱从人”的天府之国，至今仍在灌溉千里沃野。</p>
+          </div>
+          <div class="echo-bridge" aria-hidden="true"><span>续</span></div>
+          <div class="echo-side echo-modern">
+            <div class="echo-era"><span class="echo-tag modern">今</span><span>2014年 · 中线一期通水</span></div>
+            <h3>南水北调 <small>一渠清水向北流</small></h3>
+            <p>从都江堰到南水北调，从大禹治水到三峡工程，中国人治理江河的脚步从未停歇。跨越千里的调水工程，缓解着北方的干渴，也延续着“水利兴则天下定”的古老智慧。</p>
+          </div>
+        </article>
+
+        <article class="echo-row reveal">
+          <span class="echo-watermark" aria-hidden="true">文</span>
+          <div class="echo-side echo-ancient">
+            <div class="echo-era"><span class="echo-tag ancient">古</span><span>105年 — 1048年 · 汉与宋</span></div>
+            <h3>造纸与活字印刷 <small>蔡伦 · 毕昇</small></h3>
+            <p>从蔡侯纸到泥活字，知识的载体越来越轻，抵达的人越来越多。纸墨之间，一个文明得以把记忆与思想交给未来。</p>
+          </div>
+          <div class="echo-bridge" aria-hidden="true"><span>续</span></div>
+          <div class="echo-side echo-modern">
+            <div class="echo-era"><span class="echo-tag modern">今</span><span>2025年 · 人工智能</span></div>
+            <h3>数字出版与人工智能 <small>知识抵达每一块屏幕</small></h3>
+            <p>截至2025年6月，中国生成式人工智能用户规模已达5.15亿人。从纸张到屏幕，从铅字到算法，技术更迭，知识普惠的方向从未改变。</p>
+          </div>
+        </article>
+
+        <article class="echo-row reveal">
+          <span class="echo-watermark" aria-hidden="true">路</span>
+          <div class="echo-side echo-ancient">
+            <div class="echo-era"><span class="echo-tag ancient">古</span><span>前138年 — 1433年 · 汉与明</span></div>
+            <h3>丝路与郑和下西洋 <small>驼铃与云帆</small></h3>
+            <p>张骞凿空西域，郑和七下西洋。一条在陆上，一条在海上，中国人用驼铃与云帆连接不同文明，带去的首先是丝绸、瓷器与善意。</p>
+          </div>
+          <div class="echo-bridge" aria-hidden="true"><span>续</span></div>
+          <div class="echo-side echo-modern">
+            <div class="echo-era"><span class="echo-tag modern">今</span><span>2013年 · 倡议提出</span></div>
+            <h3>共建“一带一路” <small>互利共赢的现代丝路</small></h3>
+            <p>从蒙内铁路到雅万高铁，从“丝路电商”到绿色能源合作，今天的丝路不再只是驼铃与商船，更是铁路、港口与数字网络，把共同发展的梦想连成现实。</p>
+          </div>
+        </article>
+
+        <article class="echo-row reveal">
+          <span class="echo-watermark" aria-hidden="true">月</span>
+          <div class="echo-side echo-ancient">
+            <div class="echo-era"><span class="echo-tag ancient">古</span><span>上古 · 神话</span></div>
+            <h3>嫦娥奔月 <small>飞天的浪漫想象</small></h3>
+            <p>嫦娥奔月的传说流传千年，敦煌飞天的衣带飘举——古人把对苍穹的向往，写进神话与艺术，也把“天问”刻进了民族的名字。</p>
+          </div>
+          <div class="echo-bridge" aria-hidden="true"><span>续</span></div>
+          <div class="echo-side echo-modern">
+            <div class="echo-era"><span class="echo-tag modern">今</span><span>2024年 · 探月工程</span></div>
+            <h3>嫦娥六号 <small>人类首次月背采样返回</small></h3>
+            <p>从绕月、落月到采样返回，从神话到现实，中国人把最浪漫的想象，一步步写进星辰大海。嫦娥六号带回的1935.3克月壤，是人类认识月球的崭新坐标。</p>
+          </div>
+        </article>
+      </div>
+
+      <blockquote class="echo-quote reveal">
+        <span class="echo-quote-mark" aria-hidden="true">“</span>
+        <p>周虽旧邦，其命维新。</p>
+        <cite>《诗经·大雅·文王》</cite>
+        <footer>古老的文明，永远拥有自我更新的勇气。<span>这，就是五千年国运生生不息的密码。</span></footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ===================== 此刻 ===================== -->
+  <section class="now" id="now" aria-labelledby="nowHeading">
+    <canvas id="nowStars" aria-hidden="true"></canvas>
+    <div class="now-glow" aria-hidden="true"></div>
+    <div class="container now-inner">
+      <p class="section-kicker center light reveal"><span>NOW</span> 此刻</p>
+      <h2 class="now-title reveal" id="nowHeading">五千年，<br><em>不过序章。</em></h2>
+      <p class="now-lead reveal"><span class="lead-line">历史从来不是故纸堆里的年号，而是每一个普通人认真生活的总和。</span><span class="lead-line">此刻的中国，由你我的选择共同写成。</span></p>
+
+      <div class="now-live reveal" aria-label="此刻的时间与纪念">
+        <div class="live-cell live-clock-cell">
+          <div class="live-label">此刻 · 北京时间</div>
+          <div class="live-date" id="liveDate">—</div>
+          <div class="live-time" id="liveTime">--:--:--</div>
+        </div>
+        <div class="live-cell">
+          <div class="live-label">自 1949.10.01 起</div>
+          <div class="live-number"><span id="daysSince">—</span><small>天</small></div>
+          <div class="live-sub">山河日月，与有荣焉；一步一步，走到今天。</div>
+        </div>
+        <div class="live-cell">
+          <div class="live-label">长卷待续</div>
+          <div class="live-next">执笔人 · <em>你</em></div>
+          <div class="live-sub">下一个国运时刻，藏在每一个今天里。</div>
+        </div>
+      </div>
+
+      <div class="spark-area reveal">
+        <button class="spark-btn" id="sparkBtn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.6 7.6 7.6 2.6-7.6 2.6L12 22.2l-2.6-7.6L1.8 12l7.6-2.6z" fill="currentColor"/></svg>
+          <span id="sparkBtnText">点亮一颗星火</span>
+        </button>
+        <p class="spark-count" id="sparkCount" aria-live="polite">你已为下一个五千年点亮 <strong>0</strong> 颗星火</p>
+      </div>
+
+      <div class="now-sign reveal" aria-hidden="true">
+        <span class="sign-line"></span>
+        <span class="sign-seal">未完待续</span>
+        <span class="sign-line"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===================== 页脚 ===================== -->
+<footer class="site-footer" id="footer">
+  <div class="container">
+    <div class="footer-top">
+      <a class="brand footer-brand" href="#top" aria-label="国运时刻 · 回到卷首">
+        <span class="brand-seal" aria-hidden="true">國</span>
+        <span class="brand-text"><strong>国运时刻</strong><small>上下五千年 · 文明长卷</small></span>
+      </a>
+      <p class="footer-motto">为天地立心，为生民立命，为往圣继绝学，为万世开太平。</p>
+      <a class="to-top" href="#top">回到卷首 <span aria-hidden="true">↑</span></a>
+    </div>
+    <details class="sources">
+      <summary>史料与数据参考 <span class="sources-plus" aria-hidden="true">＋</span></summary>
+      <div class="sources-body">
+        <p>本页为中华历史文化科普作品，非官方发布。上古及先秦部分年代采用学界通行约数；跨年事件以起止年份标注，同一事件在不同年表中或有出入，敬请读者知悉。</p>
+        <ul>
+          <li>正史与典籍：《史记》《汉书》《后汉书》《旧唐书》《宋史》《元史》《明史》《周易》《尚书》《诗经》《庄子》《梦溪笔谈》《本草纲目》《天工开物》等。</li>
+          <li>近现代及当代事实、数据参考新华社、中国政府网、央广网、人民网等公开权威报道（2025年12月至2026年3月）。</li>
+          <li><a href="https://www.gov.cn/zhuanti/2026qglh" target="_blank" rel="noopener noreferrer">中国政府网 · 2026年全国两会专题</a></li>
+          <li><a href="https://news.cnr.cn/dj/20251231/t20251231_527478274.shtml" target="_blank" rel="noopener noreferrer">央广网 · 声动中国｜回首2025，一起看见中国奋进的脚步</a></li>
+          <li><a href="https://www.news.cn/politics/leaders/20260302/3748cc44379b4454b362f3d2a9c93bf3/c.html" target="_blank" rel="noopener noreferrer">新华社 · 江山壮阔万象新（2026年3月2日）</a></li>
+          <li><a href="https://whc.unesco.org/en/list/1592/" target="_blank" rel="noopener noreferrer">UNESCO World Heritage Centre · Liangzhu Archaeological Site</a></li>
+        </ul>
+      </div>
+    </details>
+    <div class="footer-bottom">
+      <span>© <span id="footerYear">2026</span> 国运时刻 · 上下五千年</span>
+      <span>五千年，不过序章。<span class="footer-dot">·</span>长卷未完，由你续写。</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== 细读卷轴弹层 ===================== -->
+<dialog class="moment-dialog" id="momentDialog" aria-labelledby="dlgTitle">
+  <div class="dialog-shell">
+    <div class="dialog-accent" aria-hidden="true"></div>
+    <div class="dialog-head">
+      <div class="dialog-meta">
+        <span class="dialog-seal" id="dlgSeal" aria-hidden="true">壹</span>
+        <span id="dlgMeta">国运时刻 · 第 01 刻 / 45</span>
+      </div>
+      <button class="dialog-close" id="dialogClose" type="button" aria-label="关闭细读卷轴">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="dialog-body" id="dialogBody">
+      <div class="dialog-grid">
+        <aside class="dialog-side">
+          <div class="dlg-year" id="dlgYear">约前3000</div>
+          <div class="dlg-chapter" id="dlgChapter">壹 · 文明初曙</div>
+          <div class="dlg-count" id="dlgCount">第 01 刻 · 共 45 刻</div>
+          <div class="dlg-tags" id="dlgTags"></div>
+          <div class="dlg-ornament" aria-hidden="true"><span></span><i>◆</i><span></span></div>
+        </aside>
+        <div class="dialog-main">
+          <p class="dlg-tagline" id="dlgTagline"></p>
+          <h2 class="dlg-title" id="dlgTitle"></h2>
+          <div class="dlg-detail" id="dlgDetail"></div>
+          <div class="dlg-insight">
+            <span class="insight-label">国运启示</span>
+            <p id="dlgInsight"></p>
+          </div>
+          <blockquote class="dlg-quote">
+            <p id="dlgQuote"></p>
+            <cite id="dlgQuoteBy"></cite>
+          </blockquote>
+        </div>
+      </div>
+    </div>
+    <nav class="dialog-nav" aria-label="切换国运时刻">
+      <button class="dlg-nav-btn prev" id="dlgPrev" type="button">
+        <span class="dlg-nav-dir">← 上一刻</span>
+        <span class="dlg-nav-name" id="dlgPrevName">—</span>
+      </button>
+      <button class="dlg-nav-btn next" id="dlgNext" type="button">
+        <span class="dlg-nav-dir">下一刻 →</span>
+        <span class="dlg-nav-name" id="dlgNextName">—</span>
+      </button>
+    </nav>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript>
+  <div class="noscript-note">本页为交互式国运长卷，请启用 JavaScript 以展开八卷四十五刻；即使不启用脚本，您仍可阅读卷首语与古今回响。</div>
+</noscript>
+
+<script>
+/* ===== 国运时刻 · 内容数据 ===== */
+const CHAPTERS = [
+  {
+    id: "ch-1", num: "壹", en: "I", short: "文明初曙", title: "文明初曙",
+    years: "约公元前3000年 — 公元前11世纪", dialYears: "约前3000 — 前11世纪", accent: "#92baa9", motto: "根脉初生",
+    lead: "当第一缕炊烟升起在长江与黄河之间，城市、文字与礼制次第萌发。五千年文明的种子，就此埋下。"
+  },
+  {
+    id: "ch-2", num: "贰", en: "II", short: "秦汉一统", title: "秦汉一统",
+    years: "公元前770年 — 公元220年", dialYears: "前770 — 220", accent: "#d3ac68", motto: "百川归海",
+    lead: "百家争鸣，思想璀璨；六合归一，制度肇基。一条丝路向西延伸，一纸轻简改写世界。"
+  },
+  {
+    id: "ch-3", num: "叁", en: "III", short: "盛世气象", title: "盛世气象",
+    years: "公元220年 — 公元907年", dialYears: "220 — 907", accent: "#df7b60", motto: "万国衣冠",
+    lead: "运河贯通南北，长安汇聚万邦。理性、信仰与诗意交相辉映，一个开放自信的盛世在东方屹立。"
+  },
+  {
+    id: "ch-4", num: "肆", en: "IV", short: "风雅宋元", title: "风雅宋元",
+    years: "公元960年 — 公元1368年", dialYears: "960 — 1368", accent: "#86b6c3", motto: "风雅入世",
+    lead: "纸墨之间，市井繁华；星图之下，测天有术。纸币流通、活字普及、历法精进，一个风雅而务实的时代在东方展开。"
+  },
+  {
+    id: "ch-5", num: "伍", en: "V", short: "承古萌新", title: "承古萌新",
+    years: "公元1368年 — 公元1840年", dialYears: "1368 — 1840", accent: "#c9a76e", motto: "会通中西",
+    lead: "云帆高张，七下西洋；集大成的岁月里，有人问药草，有人格万物，有人望向西洋。传统深处，新的可能正在萌发。"
+  },
+  {
+    id: "ch-6", num: "陆", en: "VI", short: "山河觉醒", title: "山河觉醒",
+    years: "公元1840年 — 公元1949年", dialYears: "1840 — 1949", accent: "#d06452", motto: "浴火重生",
+    lead: "国门被炮火撞开，山河在风雨中飘摇。从器物到制度，从思想到道路，一个古老民族在苦难中觉醒、在抗争中重生。"
+  },
+  {
+    id: "ch-7", num: "柒", en: "VII", short: "筑基春潮", title: "筑基与春潮",
+    years: "公元1949年 — 公元2012年", dialYears: "1949 — 2012", accent: "#e2ae57", motto: "敢教日月换新天",
+    lead: "从一穷二白到百业俱兴，从封闭半封闭到拥抱世界。几代人用双手与汗水，把“不可能”写成“已实现”。"
+  },
+  {
+    id: "ch-8", num: "捌", en: "VIII", short: "复兴征程", title: "复兴征程",
+    years: "公元2012年 — 今", dialYears: "2012 — 今", accent: "#e65b43", motto: "其命维新",
+    lead: "新时代的答卷，写在脱贫山乡、苍穹深处、万里海疆，也写在每一个普通人越来越丰盈的日常里。"
+  }
+];
+
+const MOMENTS = [
+  /* ================= 卷一 · 文明初曙 ================= */
+  {
+    id: "liangzhu", ch: 0, year: "约前3000", name: "良渚古城", tagline: "文明初曙的第一缕光",
+    summary: "长江下游，一座距今约五千年的古城悄然崛起。宫殿、祭坛、玉礼器与宏大水利，见证早期国家的雏形。",
+    detail: [
+      "距今约5300至4300年，良渚先民在长江下游筑起一座面积约300万平方米的古城。宫殿区、祭坛、贵族墓地与外围水利系统井然有序；玉琮、玉璧、玉钺上细如发丝的纹饰，诉说着一个等级分明、礼制初成的社会。",
+      "2019年，良渚古城遗址列入《世界遗产名录》。它证明，早在五千年前，中华大地上的不同区域就已迈入文明的门槛。“满天星斗”最终汇成“多元一体”，中华文明的图景由此展开。"
+    ],
+    insight: "文明的伟大，始于先民对水土的耐心经营。国运的根，扎在每一粒稻谷、每一道堤坝里。",
+    quote: "观乎天文，以察时变；观乎人文，以化成天下。", quoteBy: "《周易·贲卦·彖传》", tags: ["早期国家", "玉礼器", "世界遗产"]
+  },
+  {
+    id: "xia", ch: 0, year: "约前2070", name: "大禹治水与夏朝建立", tagline: "从洪水到国家的第一块基石",
+    summary: "洪水滔天，大禹改堵为疏，十三年三过家门而不入。治水凝聚起跨部落的力量，夏朝由此走上历史舞台。",
+    detail: [
+      "相传黄河泛滥，鲧用堵、禹用疏。大禹十三年间三过家门而不入，终使洪水东流入海。治水需要跨部落的协作与权威，也为早期国家的形成铺平了道路。约公元前2070年，禹建立夏朝，其子启继位，“公天下”变为“家天下”。",
+      "传统文献中的夏朝，与考古学上的二里头文化遥相呼应。河南偃师二里头遗址出土的宫殿基址、青铜爵与绿松石龙形器，让人们对中国最早王朝的想象，有了可以触摸的轮廓。"
+    ],
+    insight: "治国如治水，堵不如疏。倾听规律、凝聚人心，是文明穿越洪流的第一条智慧。",
+    quote: "民惟邦本，本固邦宁。", quoteBy: "《尚书·五子之歌》", tags: ["大禹治水", "夏朝", "二里头"]
+  },
+  {
+    id: "oracle", ch: 0, year: "约前1300", name: "甲骨文", tagline: "刻在龟甲上的文明密码",
+    summary: "殷墟的龟甲兽骨上，刻着占卜的问句与应验。作为已知最早的成熟汉字体系，它让商朝成为有文字可考的信史。",
+    detail: [
+      "商王盘庚迁殷后，殷墟成为晚商都城。王室将占卜的缘由、结果与应验刻在龟甲、兽骨上，涉及祭祀、战争、农事、天象与疾病，这些文字被称为“甲骨文”。目前发现的甲骨文单字约四千余个，已能释读约三分之一。",
+      "1899年，金石学家王懿荣辨识出甲骨上的古文字，殷墟由此震惊世界。甲骨文与后来的金文、篆书、隶书、楷书一脉相承，是汉字体系成熟的最早实证，也让商朝成为有文字可考的信史时代。"
+    ],
+    insight: "文字让经验跨越生死，让文明拥有记忆。一个民族把历史刻进文字，也就把未来握在了手中。",
+    quote: "惟殷先人，有册有典。", quoteBy: "《尚书·多士》", tags: ["殷墟", "汉字", "信史"]
+  },
+  {
+    id: "hezun", ch: 0, year: "约前1038", name: "何尊与“宅兹中国”", tagline: "青铜里的国家认同",
+    summary: "西周青铜何尊的铭文上，“宅兹中国”四字，是“中国”一词最早的文字记载。从王畿到文明共同体，认同由此生根。",
+    detail: [
+      "西周成王五年，贵族何因参与营建成周（今洛阳）受赏，铸尊以记荣宠。尊内底铸有铭文12行、122字，其中“宅兹中国”四字，是目前所知“中国”一词最早的文字记载。彼时的“中国”，指天下之中的王畿。",
+      "三千多年过去，“中国”从地理中心演变为文明共同体与主权国家的名字。何尊1963年出土于陕西宝鸡，现藏宝鸡青铜器博物院；其铭文与《尚书》记载相互印证，被誉为“镇国之宝”。"
+    ],
+    insight: "“中国”最初是一个地理坐标，后来成为一种文明认同。认同越深，凝聚力越强。",
+    quote: "宅兹中国。", quoteBy: "何尊铭文", tags: ["何尊", "西周", "中国"]
+  },
+
+  /* ================= 卷二 · 秦汉一统 ================= */
+  {
+    id: "baijia", ch: 1, year: "前770—前221", name: "百家争鸣", tagline: "思想的轴心时代",
+    summary: "礼崩乐坏之际，思想却空前解放。儒、道、墨、法诸家论辩交锋，塑造了此后两千多年中国人的精神底色。",
+    detail: [
+      "春秋战国，礼崩乐坏，也随之思想解放。孔子周游列国，倡“仁”与“礼”；老子著《道德经》，言“道法自然”；墨子主张“兼爱非攻”；孟子、庄子、荀子、韩非子各辟新径。儒、道、墨、法等学派在稷下学宫等处交锋论辩，形成百家争鸣的盛况。",
+      "这些思想回答了如何做人、如何治世、如何与自然相处，塑造了此后两千多年中国人的精神底色。与同时期古希腊的哲思遥相呼应，这一时期被称为人类文明的“轴心时代”。"
+    ],
+    insight: "一个文明最深的底气，不只是疆域与财富，更是能不断提出好问题、容纳不同答案的思想能力。",
+    quote: "天下同归而殊途，一致而百虑。", quoteBy: "《周易·系辞下》", tags: ["儒道墨法", "稷下学宫", "轴心时代"]
+  },
+  {
+    id: "qin", ch: 1, year: "前221", name: "秦统一六国", tagline: "书同文，车同轨",
+    summary: "秦王嬴政扫灭六国，建立中国历史上第一个统一的多民族中央集权国家。书同文、车同轨，“大一统”从此深入人心。",
+    detail: [
+      "公元前221年，秦王嬴政扫灭六国，建立中国历史上第一个统一的多民族中央集权国家，自称“始皇帝”。他废分封、行郡县，统一文字、货币、度量衡与车轨，修驰道、筑长城、开灵渠，把辽阔疆域纳入统一的制度框架。",
+      "秦朝二世而亡，但其确立的中央集权与郡县制被后世长期沿袭，“大一统”从此成为中华文明最深沉的政治理想。书同文更让不同地域的人得以共享同一种书写，文化认同由此有了坚实的载体。"
+    ],
+    insight: "统一不只是版图的合并，更是文字、制度与认同的相通。多元一体，是中华文明最独特的治理智慧之一。",
+    quote: "六王毕，四海一。", quoteBy: "杜牧《阿房宫赋》", tags: ["大一统", "郡县制", "书同文"]
+  },
+  {
+    id: "zhangqian", ch: 1, year: "前138", name: "张骞凿空西域", tagline: "一条丝路，连通东西",
+    summary: "他两次出使西域，被匈奴扣留十余年仍不改其志。驼铃响起，丝绸西去、良马东来，一条横贯欧亚的丝路就此贯通。",
+    detail: [
+      "建元三年（前138），汉武帝派张骞出使西域，欲联合大月氏夹击匈奴。他途中被匈奴扣留十余年，逃脱后继续西行，虽未达成军事盟约，却带回了关于西域诸国的珍贵见闻。前119年，张骞再度出使，副使远至大宛、康居、大月氏、安息等地。",
+      "此后，驼铃与商队往来于河西走廊，丝绸、瓷器、造纸术西传，葡萄、苜蓿、胡椒与良马东来，佛教、音乐、天文历法随之交流。这条横贯欧亚的通道，被后世称为“丝绸之路”。"
+    ],
+    insight: "真正长久的强大，不靠封闭自守，而靠打开大门、在交流中彼此成就。",
+    quote: "然张骞凿空，其后使往者皆称博望侯。", quoteBy: "《史记·大宛列传》", tags: ["丝绸之路", "西域", "交流"]
+  },
+  {
+    id: "paper", ch: 1, year: "105", name: "蔡伦改进造纸术", tagline: "让文明轻装远行",
+    summary: "树皮、麻头、破布、旧渔网，在他手中化作轻便廉价的纸张。知识告别沉重的竹简，沿着丝路走向世界。",
+    detail: [
+      "东汉元兴元年（105），宦官蔡伦总结前人经验，用树皮、麻头、破布和旧渔网等廉价材料制成纸张，献于朝廷，被称为“蔡侯纸”。此前，文字或刻于甲骨、铸于青铜，或写在竹简、缣帛上，笨重而昂贵。",
+      "造纸术的改进，使知识有了轻便而廉价的载体。此后造纸术沿丝绸之路渐次传向朝鲜半岛、日本、中亚、阿拉伯世界，并于12世纪传入欧洲，深刻改变了人类文明的传播方式。"
+    ],
+    insight: "最伟大的发明，常常是让更多人用得起的东西。文明因共享而辽阔。",
+    quote: "自是莫不从用焉，故天下咸称“蔡侯纸”。", quoteBy: "《后汉书·宦者列传》", tags: ["造纸术", "蔡侯纸", "知识传播"]
+  },
+
+  /* ================= 卷三 · 盛世气象 ================= */
+  {
+    id: "pichongzhi", ch: 2, year: "约480", name: "祖冲之的圆周率", tagline: "仰望星空的理性之光",
+    summary: "他将圆周率精确到小数点后七位：“3.1415926”与“3.1415927”之间。这一精度领先世界近千年，闪耀着理性的光。",
+    detail: [
+      "南朝宋齐之际，祖冲之在前人割圆术的基础上，将圆周率推算到3.1415926与3.1415927之间，并给出约率22/7与密率355/113。这一精度领先世界近千年，直到15世纪才被阿拉伯数学家超越。",
+      "他还编制《大明历》，首次把岁差引入历法，测算出交点月日数，并制造指南车、千里船等器物。在玄学清谈盛行的时代，祖冲之用“有形可检，有数可推”的实证态度，为中国科学精神留下珍贵火种。"
+    ],
+    insight: "探索未知，需要仰望星空的想象，更需要一步步验证的耐心。",
+    quote: "迟序之数，非出神怪，有形可检，有数可推。", quoteBy: "祖冲之《驳议》", tags: ["圆周率", "大明历", "科学精神"]
+  },
+  {
+    id: "canal", ch: 2, year: "605年起", name: "隋唐大运河", tagline: "一条河，贯通南北中国",
+    summary: "以洛阳为中心，北抵涿郡、南达余杭，两千七百公里的水路连通五大水系，把南北中国紧紧系在一起。",
+    detail: [
+      "大业元年（605），隋炀帝下令开凿通济渠；此后又开永济渠、江南河，与广通渠相接，形成以洛阳为中心、北抵涿郡（今北京）、南达余杭（今杭州）的大运河，全长约两千七百公里。此后历代疏浚，元代改凿为京杭大运河。",
+      "运河把海河、黄河、淮河、长江、钱塘江五大水系连成一体，粮米、盐铁、丝绸与人才沿河流动，沿线兴起一批商业城市。它既是国家调配资源的动脉，也是南北文化交融的走廊。"
+    ],
+    insight: "大国之治，既要有纵横捭阖的格局，也要有贯通南北、润泽民生的基础设施。",
+    quote: "尽道隋亡为此河，至今千里赖通波。", quoteBy: "皮日休《汴河怀古二首·其二》", tags: ["大运河", "南北交融", "世界遗产"]
+  },
+  {
+    id: "xuanzang", ch: 2, year: "629—645", name: "玄奘西行", tagline: "长安与世界相遇",
+    summary: "孤身西行十七载，带回六百五十七部梵文经论。他的脚步与长安的胡商、留学生一道，见证了一座世界性都会的胸襟。",
+    detail: [
+      "贞观三年（629），玄奘为求佛法真义，孤身从长安出发，经河西走廊、高昌、中亚，翻越雪山，抵达天竺那烂陀寺，师从戒贤法师。十七年间，他遍访五印，在曲女城辩经大会上声名远播。",
+      "贞观十九年（645），玄奘携六百五十七部梵文经论回到长安，受到盛大欢迎。他主持译经，口述《大唐西域记》，为后世研究南亚与中亚历史地理留下无可替代的文献。此时的长安，人口估计逾百万，胡商、留学生、僧侣云集，是名副其实的世界性都会。"
+    ],
+    insight: "文明因交流而多彩。真正的自信，是敢于走向远方，也欢迎世界走近自己。",
+    quote: "乘危远迈，杖策孤征。", quoteBy: "唐太宗《大唐三藏圣教序》", tags: ["玄奘", "长安", "文明互鉴"]
+  },
+  {
+    id: "kaiyuan", ch: 2, year: "713—741", name: "开元盛世", tagline: "万国衣冠拜冕旒",
+    summary: "稻米流脂、万国来朝，李白与杜甫辉耀诗坛，胡旋舞与西域乐调融入中原。盛世如日中天，也埋下盛极而衰的隐忧。",
+    detail: [
+      "唐玄宗即位后，任用姚崇、宋璟、张九龄等贤相，整顿吏治，发展农桑，改革兵制与漕运，国力在开元年间达到鼎盛。史载当时“稻米流脂粟米白，公私仓廪俱丰实”，长安、洛阳、扬州、广州商旅云集，海上贸易远及波斯湾与阿拉伯海。",
+      "思想的开放催生了文化的黄金时代：李白、杜甫、王维、孟浩然辉耀诗坛，吴道子、颜真卿、张旭各擅胜场，胡旋舞、琵琶与西域乐调融入中原。盛世之下也潜伏着危机，天宝十四载（755）安史之乱爆发，唐朝由盛转衰，留下“居安思危”的悠长警示。"
+    ],
+    insight: "盛世不是可以挥霍的资本。唯有居安思危、开放包容，繁华才能行稳致远。",
+    quote: "忆昔开元全盛日，小邑犹藏万家室。", quoteBy: "杜甫《忆昔二首·其二》", tags: ["开元之治", "唐诗", "长安"]
+  },
+
+  /* ================= 卷四 · 风雅远航 ================= */
+  {
+    id: "jiaozi", ch: 3, year: "1024", name: "交子", tagline: "世界上最早的纸币",
+    summary: "沉重的铁钱换成轻便的纸券。北宋成都的“交子”，把信用推上经济舞台，也映照出汴京市井的繁华。",
+    detail: [
+      "北宋时期，四川通行沉重的铁钱，买一匹绢常需车载斗量。成都商人遂发行可兑换的存款凭证，称为“交子”，可在市场流通。天圣元年（1023），朝廷在成都设益州交子务；次年，官交子正式发行，这是世界上最早的纸币。",
+      "交子的诞生，依托于宋代商品经济、雕版印刷与造纸术的成熟，也把“信用”推上了经济舞台。到了北宋末年，汴京的市井生活繁华似锦，瓦舍勾栏、夜市早市、茶楼酒肆，被张择端收入《清明上河图》的长卷之中。"
+    ],
+    insight: "从铁钱到纸券，变的只是载体，不变的是信用。金融活，则百业兴；信用立，则天下通。",
+    quote: "私为券，谓之交子，以便贸易。", quoteBy: "《宋史·食货志》", tags: ["纸币", "成都", "商品经济"]
+  },
+  {
+    id: "printing", ch: 3, year: "1041—1048", name: "毕昇活字印刷", tagline: "知识的加速器",
+    summary: "胶泥刻字，火烧令坚，一版印完再拆字重排。活字印刷让书籍复制更廉价，比古腾堡早了约四百年。",
+    detail: [
+      "北宋庆历年间，平民毕昇发明泥活字印刷术：用胶泥刻字，火烧令坚，排版于铁板之上，敷以松脂、蜡和纸灰，加热压平即可印刷；一版印完，再拆字重排，可反复使用。沈括在《梦溪笔谈》中详细记录了这一技艺。",
+      "活字印刷大幅降低了书籍复制成本，比古腾堡活字印刷早约四百年。它与造纸术、指南针、火药一道，经由丝绸之路传向世界，为欧洲文艺复兴与宗教改革准备了知识传播的条件。"
+    ],
+    insight: "让知识更便宜、更容易抵达，是推动文明跃迁最安静也最持久的力量。",
+    quote: "若止印三二本，未为简易；若印数十百千本，则极为神速。", quoteBy: "沈括《梦溪笔谈·技艺》", tags: ["活字印刷", "毕昇", "四大发明"]
+  },
+  {
+    id: "calendar", ch: 3, year: "1280", name: "元朝统一与《授时历》", tagline: "疆域与历法的新刻度",
+    summary: "崖山之后，元朝完成统一，行省制度影响后世；郭守敬的《授时历》测得一回归年365.2425日，与现行公历数值相同。",
+    detail: [
+      "1271年，忽必烈定国号为“元”；1279年，崖山海战后，元朝完成对全国的统一。元朝疆域空前辽阔，创立行省制度，设宣政院管辖西藏，设澎湖巡检司管辖澎湖与台湾地区，统一多民族国家进一步发展。",
+      "至元十七年（1280），郭守敬、王恂、许衡等编制的《授时历》颁行天下。它测定一回归年为365.2425日，与现行公历所用数值相同，却比公历早三百多年；郭守敬还创制简仪、高表等天文仪器，主持“四海测验”，把科学与疆域一同推向新的刻度。"
+    ],
+    insight: "辽阔的疆域需要有效的治理，更需要知识与制度的支撑。统一与科学，在这里相互成就。",
+    quote: "历之本在于测验，而测验之器莫先仪表。", quoteBy: "《元史·郭守敬传》", tags: ["行省制", "授时历", "郭守敬"]
+  },
+  {
+    id: "zhenghe", ch: 4, year: "1405—1433", name: "郑和下西洋", tagline: "云帆高张，昼夜星驰",
+    summary: "七下西洋，船队远抵波斯湾、红海与非洲东海岸，比哥伦布早约八十七年。这支当时最庞大的船队，带去的首先是和平与贸易。",
+    detail: [
+      "明永乐三年（1405），郑和率两百余艘海船、两万七千余人从江苏太仓刘家港启航。此后二十八年，船队七次远航，经东南亚、印度洋，抵达波斯湾、红海沿岸与非洲东海岸，到访三十多个国家和地区。",
+      "郑和船队带去丝绸、瓷器、铁器与历法农技，换回香料、珍宝与奇兽，也带回了长颈鹿。与后来欧洲殖民者的炮舰与掠夺不同，这支当时世界上最庞大的船队以和平交往、互利贸易为主。它比哥伦布抵达美洲早约八十七年，却在郑和之后戛然而止，留下关于开放与海权的长久思索。"
+    ],
+    insight: "海洋可以隔绝，也可以连接。选择以和平与互利走向海洋，是中国历史中值得珍视的遗产。",
+    quote: "云帆高张，昼夜星驰，涉彼狂澜，若履通衢。", quoteBy: "郑和等《天妃灵应之记》碑", tags: ["郑和", "海上丝路", "和平交往"]
+  },
+
+  /* ================= 卷五 · 承古萌新 ================= */
+  {
+    id: "bencao", ch: 4, year: "1578 / 1596", name: "李时珍《本草纲目》", tagline: "集中国药物学之大成",
+    summary: "历时近三十年，参考八百余家，三易其稿。五十二卷巨著载药一千八百九十二种，被译成多种文字，惠及世界。",
+    detail: [
+      "明代医药学家李时珍发现旧本草错漏不少，遂立志重修。他参考八百余种文献，跋山涉水，访医问药，历时近三十年，三易其稿，于万历六年（1578）著成《本草纲目》，万历二十四年（1596）在南京刊行。",
+      "全书五十二卷，载药一千八百九十二种，附方一万一千余首，插图千余幅，按“从微至巨、从贱至贵”分类，创立了当时世界先进的药物分类体系。它不仅是中国古代药物学的集大成之作，也被译成多种文字，成为世界科学史上的重要文献。"
+    ],
+    insight: "把论文写在山川大地上，把学问做进百姓疾苦里，知识才有穿越时间的生命力。",
+    quote: "岁历三十稔，书考八百余家，稿凡三易。", quoteBy: "李时珍《本草纲目·原序》", tags: ["本草纲目", "李时珍", "世界记忆"]
+  },
+  {
+    id: "geometry", ch: 4, year: "1607", name: "《几何原本》汉译", tagline: "会通中西的微光",
+    summary: "徐光启与利玛窦合译《几何原本》前六卷，“点、线、面、体”等译名沿用至今。会通中西的微光，自此点亮。",
+    detail: [
+      "万历三十五年（1607），徐光启与意大利传教士利玛窦在北京合作，译出古希腊数学家欧几里得《几何原本》前六卷并刊行。他们创造“点、线、面、体、平行线、三角形”等术语，许多沿用至今。",
+      "徐光启希望以此书培养中国人的逻辑思维，提出“欲求超胜，必须会通；会通之前，先须翻译”。此后，他又与传教士熊三拔合译《泰西水法》，主持编修《崇祯历书》，在农学、天文、数学等领域开启中西会通之风。"
+    ],
+    insight: "真正的文化自信，不是拒斥外来，而是把别人的长处化为自己的养分，最终超越自我。",
+    quote: "欲求超胜，必须会通；会通之前，先须翻译。", quoteBy: "徐光启《历书总目表》", tags: ["徐光启", "利玛窦", "中西会通"]
+  },
+  {
+    id: "tiangong", ch: 4, year: "1637", name: "宋应星《天工开物》", tagline: "中国17世纪的工艺百科全书",
+    summary: "六次会试不第，却写下一部“与功名进取毫不相关”的实学之书。三卷十八篇，记录农业与手工业的全部门类。",
+    detail: [
+      "崇祯十年（1637），江西奉新人宋应星刊行《天工开物》。全书三卷十八篇，配图百余幅，系统记录谷物种植、养蚕纺织、制盐制糖、陶瓷冶炼、造纸造舟、火药采珠等生产技艺，几乎囊括当时农业与手工业的全部门类。",
+      "宋应星六次会试不第，却因此得以把旅途所见所闻，写下一部“于功名进取毫不相关”的实学之书。它后来传入日本与欧洲，被后世学者誉为“中国17世纪的工艺百科全书”。"
+    ],
+    insight: "经世致用的学问，同样值得被看见。尊重劳动、尊重技术，是一个社会走向富强的根基。",
+    quote: "卷分前后，乃贵五谷而贱金玉之义。", quoteBy: "宋应星《天工开物·序》", tags: ["天工开物", "宋应星", "实学"]
+  },
+  {
+    id: "taiwan", ch: 4, year: "1684", name: "台湾府设立", tagline: "东南海疆一统",
+    summary: "施琅力陈台湾“实关四省之要害”，康熙帝决策留台设治。1684年台湾府设立，隶属福建，东南海疆自此安定。",
+    detail: [
+      "康熙二十二年（1683），福建水师提督施琅率军进取台湾，郑克塽归降，清廷完成对台湾的统一。朝中一度有人主张放弃台湾，施琅上《恭陈台湾弃留疏》，力陈台湾“实关四省之要害”，康熙帝最终决定留台设治。",
+      "康熙二十三年（1684），清廷设台湾府，隶属福建省，下辖台湾、凤山、诸罗三县，并设总兵驻守。此后大量闽粤移民渡海开发，台湾与大陆的经济文化联系日益紧密。1885年，台湾正式建省，首任巡抚刘铭传推行近代化建设。"
+    ],
+    insight: "疆土不可弃，民心不可离。治理好一片土地，靠的是守土担当，更是血脉相连的交流交融。",
+    quote: "台湾一地，虽属外岛，实关四省之要害。", quoteBy: "施琅《恭陈台湾弃留疏》", tags: ["台湾府", "施琅", "海疆"]
+  },
+
+  /* ================= 卷六 · 山河觉醒 ================= */
+  {
+    id: "opium", ch: 5, year: "1840", name: "鸦片战争", tagline: "数千年未有之大变局",
+    summary: "虎门销烟之后，英国舰队携坚船利炮而来。《南京条约》割地赔款、五口通商，中国步入半殖民地半封建社会的深渊。",
+    detail: [
+      "19世纪上半叶，英国为扭转对华贸易逆差，大量向中国走私鸦片。1839年，林则徐在虎门销烟，英国以此为借口发动侵华战争。1840年，英军舰队北上，清军屡战屡败；1842年，清政府被迫签订中国近代史上第一个不平等条约——《南京条约》。",
+      "割让香港岛、赔款、五口通商、协定关税……中国的主权与领土完整遭到严重破坏，逐步沦为半殖民地半封建社会。延续数千年的天下秩序被坚船利炮打破，救亡图存，成为此后一代代中国人的历史命题。"
+    ],
+    insight: "落后就要挨打，闭关必然落后。危机是一面镜子，照出一个民族的短板，也照出觉醒的方向。",
+    quote: "苟利国家生死以，岂因祸福避趋之。", quoteBy: "林则徐《赴戍登程口占示家人·其二》", tags: ["鸦片战争", "南京条约", "近代开端"]
+  },
+  {
+    id: "yangwu", ch: 5, year: "1861—1895", name: "洋务运动", tagline: "近代化的第一次求索",
+    summary: "从安庆内军械所到江南机器制造总局，从轮船招商局到北洋水师，“自强”“求富”的口号下，中国迈出近代化第一步。",
+    detail: [
+      "经历了两次鸦片战争与太平天国运动的冲击，清政府中的洋务派以“自强”“求富”为旗号，兴办近代军事工业与民用企业：安庆内军械所、江南机器制造总局、福州船政局、轮船招商局、汉阳铁厂相继建立，北洋水师一度号称亚洲第一。",
+      "洋务运动还创办新式学堂、派遣留学生、翻译西书，客观上刺激了中国民族资本主义的产生，开启了中国近代化的第一步。然而，只学器物而不变制度，加之吏治腐败与列强环伺，这场自强运动在甲午战争的炮火中宣告破产。"
+    ],
+    insight: "器物可以买来，制度与思想的现代化却买不来。真正的自强，必须由表及里、敢啃硬骨头。",
+    quote: "中学为体，西学为用。", quoteBy: "张之洞《劝学篇》", tags: ["洋务运动", "近代工业", "自强求富"]
+  },
+  {
+    id: "jiawu", ch: 5, year: "1895", name: "甲午之痛与救亡觉醒", tagline: "从器物到制度与思想的追问",
+    summary: "北洋水师覆没，《马关条约》割台赔款。剧痛震醒国人：只学器物远远不够，维新与革命的星火相继燃起。",
+    detail: [
+      "1894年，日本发动侵华战争。黄海海战中，邓世昌等将士壮烈殉国；1895年，北洋水师在威海卫全军覆没，清政府被迫签订《马关条约》，割让台湾全岛及所有附属各岛屿、澎湖列岛，赔款白银二亿两，并允许日本在华设厂。",
+      "甲午之痛震醒了中国社会。康有为、梁启超发动公车上书，维新思潮迅速高涨；1898年，光绪帝在维新派推动下推行戊戌变法，虽百日而终，却把“变法图强”的呼声播向全国。而早在1894年，孙中山已在檀香山组建兴中会，开始以革命方式探寻出路。"
+    ],
+    insight: "疼痛本身不会带来进步，对疼痛的反思才会。一个民族真正的觉醒，是敢于重新审视自己。",
+    quote: "四万万人齐下泪，天涯何处是神州。", quoteBy: "谭嗣同《有感》", tags: ["甲午战争", "马关条约", "戊戌变法"]
+  },
+  {
+    id: "xinhai", ch: 5, year: "1911", name: "辛亥革命", tagline: "终结帝制，共和肇始",
+    summary: "武昌城头一声枪响，各省纷纷响应。1912年清帝退位，延续两千多年的君主专制终结，民主共和的理念深入人心。",
+    detail: [
+      "1911年10月10日，武昌新军中的革命党人打响第一枪，各省纷纷响应，清朝统治土崩瓦解。1912年1月1日，中华民国临时政府在南京成立，孙中山就任临时大总统；2月12日，清帝溥仪退位，延续两千多年的君主专制制度就此终结。",
+      "辛亥革命传播了民主共和理念，极大推动了中华民族的思想解放。然而，由于缺乏广泛发动民众的彻底社会变革，革命果实很快落入北洋军阀手中。但它开启的复兴之门再未关闭，一代代中国人继续寻找救国的新路。"
+    ],
+    insight: "推翻旧世界只是第一步，建设新世界需要更深的变革。共和的火种一旦播下，便不会熄灭。",
+    quote: "亟拯斯民于水火，切扶大厦之将倾。", quoteBy: "孙中山《兴中会章程》", tags: ["辛亥革命", "武昌起义", "共和"]
+  },
+  {
+    id: "mayfourth", ch: 5, year: "1919", name: "五四运动", tagline: "青春中国的觉醒",
+    summary: "“外争主权，内除国贼！”北京学生的呐喊响彻全国。工人登上政治舞台，民主与科学的旗帜高高扬起。",
+    detail: [
+      "1919年，巴黎和会决定把德国在山东的权益转交日本，中国外交失败的消息传回国内。5月4日，北京三千余名学生走上街头，高呼“外争主权，内除国贼”。6月以后，上海工人罢工、商人罢市，运动中心转到上海，工人阶级开始以独立姿态登上政治舞台。",
+      "五四运动是一场彻底反帝反封建的伟大爱国革命运动，也是一场思想启蒙运动。民主与科学的旗帜高高扬起，马克思主义在中国广泛传播，一批先进知识分子在救亡图存的探索中，开始酝酿一个崭新的政党。"
+    ],
+    insight: "国家的命运，从来不只是庙堂之事。当青年把个人理想汇入时代洪流，历史便有了新的方向。",
+    quote: "以青春之我，创建青春之家庭，青春之国家，青春之民族。", quoteBy: "李大钊《青春》", tags: ["五四运动", "青年", "思想启蒙"]
+  },
+  {
+    id: "cpc", ch: 5, year: "1921", name: "中国共产党成立", tagline: "开天辟地的大事变",
+    summary: "上海石库门到嘉兴南湖红船，中共一大在风雨中闭幕。当时全国只有五十多名党员，却由此改变了民族的前途命运。",
+    detail: [
+      "1921年7月23日，中国共产党第一次全国代表大会在上海法租界望志路106号（今兴业路76号）开幕。因遭法租界巡捕袭扰，会议最后一天转移到浙江嘉兴南湖的一艘游船上继续举行。大会通过了党的第一个纲领，选举陈独秀为中央局书记。",
+      "当时的中国，无数政党和政治团体曾登上历史舞台，而中共一大召开时全国只有五十多名党员。正是这样一个年轻的政党，把马克思主义与中国工人运动相结合，此后团结带领中国人民历经二十八年浴血奋斗，建立了新中国，深刻改变了中华民族的前途命运。"
+    ],
+    insight: "任何伟大的事业，都始于微小的火种。决定火种能否燎原的，是能否与最广大人民的命运紧紧相连。",
+    quote: "其作始也简，其将毕也必巨。", quoteBy: "《庄子·人间世》", tags: ["中共一大", "红船", "开天辟地"]
+  },
+  {
+    id: "resistance", ch: 5, year: "1931—1945", name: "全民族抗战", tagline: "十四年浴血，山河重光",
+    summary: "从白山黑水到长城内外，四万万同胞共赴国难。十四年浴血奋战，中国赢得近代以来反抗外敌入侵的第一次完全胜利。",
+    detail: [
+      "1931年九一八事变后，中国人民在白山黑水间奋起抵抗，揭开世界反法西斯战争的序幕。1937年七七事变后，全民族抗战爆发。国共合作、共赴国难，正面战场与敌后战场相互配合，淞沪会战、平型关大捷、台儿庄战役、百团大战……无数中华儿女以血肉之躯筑起新的长城。",
+      "十四年抗战，中国伤亡超过三千五百万人，最终与世界反法西斯力量一道赢得胜利。1945年9月2日，日本签署投降书；10月25日，台湾光复。这是近代以来中国人民反抗外敌入侵第一次取得完全胜利的民族解放战争，中国也由此成为联合国安理会常任理事国。"
+    ],
+    insight: "山河破碎时，是一个个普通人挺身而出，撑起了民族的脊梁。铭记苦难，不为延续仇恨，而为守护和平、走向未来。",
+    quote: "四万万人齐蹈厉，同心同德一戎衣。", quoteBy: "郭沫若《归国杂吟》", tags: ["抗日战争", "全民族抗战", "台湾光复"]
+  },
+
+  /* ================= 卷七 · 筑基春潮 ================= */
+  {
+    id: "prc", ch: 6, year: "1949", name: "开国大典", tagline: "中国人民从此站起来了",
+    summary: "1949年10月1日，天安门广场升起第一面五星红旗。结束百余年屈辱，中国人民从此站立起来，成为国家的主人。",
+    detail: [
+      "1949年10月1日下午3时，开国大典在北京天安门广场隆重举行。毛泽东主席庄严宣告中华人民共和国中央人民政府成立，并亲手升起第一面五星红旗。五十四门礼炮齐鸣二十八响，象征中国共产党领导人民奋斗二十八年的历程。",
+      "新中国的成立，结束了一百多年来被侵略被奴役的屈辱历史，实现了民族独立和人民解放。站起来的中国人民，在一穷二白的土地上开始建设自己的国家。“中国的命运一经操在人民自己的手里，中国就将如太阳升起在东方那样，以自己的辉煌的光焰普照大地。”"
+    ],
+    insight: "独立与解放，是一切发展的前提。当人民成为国家的主人，沉睡的土地便焕发出从未有过的创造力。",
+    quote: "占人类总数四分之一的中国人从此站立起来了。", quoteBy: "毛泽东《中国人民站起来了》", tags: ["新中国成立", "开国大典", "民族独立"]
+  },
+  {
+    id: "plan1", ch: 6, year: "1953—1957", name: "第一个五年计划", tagline: "工业化的奠基石",
+    summary: "一百五十六项重点工程拔地而起，解放牌汽车驶下生产线，武汉长江大桥飞架南北。中国工业化的第一块基石，就此奠定。",
+    detail: [
+      "1953年，中国开始实施第一个五年计划，集中力量建设一百五十六项重点工程，涉及钢铁、煤炭、电力、机械、军工等领域，初步奠定社会主义工业化的基础。1956年，第一辆解放牌汽车驶下长春一汽生产线，第一架国产喷气式歼击机歼-5试飞成功。",
+      "1957年，武汉长江大桥建成通车，“一桥飞架南北，天堑变通途”。到1957年底，一五计划超额完成，一大批基础工业项目投产，中国工业落后面貌开始改变。那是一个物资匮乏却精神昂扬的年代，无数建设者把青春献给了荒原与戈壁。"
+    ],
+    insight: "再宏大的蓝图，也要靠一砖一瓦去实现。工业化没有捷径，唯有苦干实干、久久为功。",
+    quote: "一桥飞架南北，天堑变通途。", quoteBy: "毛泽东《水调歌头·游泳》", tags: ["一五计划", "工业化", "武汉长江大桥"]
+  },
+  {
+    id: "twobombs", ch: 6, year: "1964—1970", name: "“两弹一星”", tagline: "挺起民族脊梁",
+    summary: "原子弹爆炸、氢弹空爆、东方红一号升空。隐姓埋名的科学家们用算盘与计算尺，把国家命运牢牢握在自己手中。",
+    detail: [
+      "1964年10月16日，中国第一颗原子弹在罗布泊爆炸成功；1967年6月17日，第一颗氢弹空爆成功；1970年4月24日，东方红一号人造卫星由长征一号运载火箭发射升空，中国成为世界上第五个独立发射人造卫星的国家。",
+      "在极其艰苦的条件下，邓稼先、钱学森、于敏、郭永怀等一大批科学家和无数默默无闻的建设者，隐姓埋名、扎根戈壁，用算盘和计算尺攻克难关，孕育出“热爱祖国、无私奉献，自力更生、艰苦奋斗，大力协同、勇于登攀”的“两弹一星”精神。"
+    ],
+    insight: "核心技术要不来、买不来、讨不来。把命运握在自己手中，才有真正的安全与尊严。",
+    quote: "热爱祖国、无私奉献，自力更生、艰苦奋斗，大力协同、勇于登攀。", quoteBy: "“两弹一星”精神", tags: ["两弹一星", "东方红一号", "科技自立"]
+  },
+  {
+    id: "un", ch: 6, year: "1971", name: "恢复联合国合法席位", tagline: "重返世界舞台",
+    summary: "第2758号决议以压倒性多数通过，占世界人口四分之一的中国人民在联合国有了自己的代表。中国外交翻开新篇。",
+    detail: [
+      "1971年10月25日，第二十六届联合国大会以压倒性多数通过第2758号决议，恢复中华人民共和国在联合国的一切合法权利，承认中华人民共和国政府代表是中国在联合国组织的唯一合法代表，并立即把台湾当局的代表从联合国及其所属一切机构中驱逐出去。",
+      "同年11月15日，以乔冠华、黄华为正副团长的中国代表团首次出席联合国大会，全场掌声雷动。这是中国外交的重大胜利，也是广大发展中国家团结合作的结果。此后，中国逐步走上多边外交舞台，为维护世界和平、促进共同发展贡献力量。"
+    ],
+    insight: "得道多助。一个坚持正义、与发展中国家站在一起的国家，终将赢得世界的尊重。",
+    quote: "中国现在不是，将来也不做超级大国。", quoteBy: "乔冠华在第二十六届联合国大会上的发言", tags: ["2758号决议", "多边外交", "非洲兄弟"]
+  },
+  {
+    id: "reform", ch: 6, year: "1978", name: "改革开放", tagline: "决定当代中国命运的关键一招",
+    summary: "十一届三中全会作出改革开放的历史性决策。小岗村的红手印、深圳特区的开山炮，唤醒了一个古老国家的蓬勃生机。",
+    detail: [
+      "1978年12月18日至22日，党的十一届三中全会在北京召开，作出把党和国家工作中心转移到经济建设上来、实行改革开放的历史性决策。同年冬天，安徽凤阳小岗村十八户农民按下红手印，实行“大包干”，拉开了农村改革的序幕。",
+      "1980年，深圳、珠海、汕头、厦门四个经济特区设立；此后，沿海开放城市、经济技术开发区、浦东开发开放相继推进。从计划经济到社会主义市场经济，从封闭半封闭到全方位开放，改革开放极大解放和发展了社会生产力，让亿万中国人民的生活发生翻天覆地的变化。"
+    ],
+    insight: "改革没有完成时。一个社会最可贵的能力，是敢于自我革命、不断打破束缚生产力的桎梏。",
+    quote: "解放思想，实事求是，团结一致向前看。", quoteBy: "邓小平", tags: ["改革开放", "小岗村", "经济特区"]
+  },
+  {
+    id: "hkmo", ch: 6, year: "1997 / 1999", name: "香港、澳门回归", tagline: "一国两制，洗雪百年国耻",
+    summary: "1997年7月1日，香港回归；1999年12月20日，澳门回归。“一国两制”从伟大构想变为生动现实，游子回到母亲怀抱。",
+    detail: [
+      "1997年7月1日零时，中国政府恢复对香港行使主权，中华人民共和国香港特别行政区成立；1999年12月20日零时，澳门回归祖国，中华人民共和国澳门特别行政区成立。历经百年沧桑的游子，终于回到母亲怀抱。",
+      "“一国两制”伟大构想，原本是为解决台湾问题而提出，首先运用于香港、澳门回归实践。回归以来，香港、澳门保持繁荣稳定，融入国家发展大局。历经风雨，“一国两制”在实践中不断完善，成为中国特色社会主义的伟大创举。"
+    ],
+    insight: "国家统一是民族复兴的必然要求。制度创新与底线坚守并举，才能让“一国两制”行稳致远。",
+    quote: "主权问题不是一个可以讨论的问题。", quoteBy: "邓小平会见撒切尔夫人时的谈话（1982年9月24日）", tags: ["香港回归", "澳门回归", "一国两制"]
+  },
+  {
+    id: "wto", ch: 6, year: "2001", name: "加入世贸组织与申奥成功", tagline: "拥抱世界的中国",
+    summary: "7月，北京申奥成功；12月，中国正式加入世界贸易组织。十五年的入世长跑，让中国更深地融入全球经济体系。",
+    detail: [
+      "2001年7月13日，国际奥委会在莫斯科宣布北京获得2008年奥运会举办权，神州大地一片欢腾。同年12月11日，中国正式成为世界贸易组织第143个成员，从此更深地融入全球经济体系。10月，亚太经合组织第九次领导人非正式会议在上海成功举行。",
+      "入世谈判历时十五年，是中国主动顺应经济全球化潮流、以开放促改革促发展的重大抉择。此后，中国关税总水平大幅下降，市场准入不断扩大，“中国制造”走向世界，中国也成为全球经济增长的重要引擎。"
+    ],
+    insight: "开放带来进步，封闭必然落后。以规则对接世界，以竞争倒逼改革，是大国成长的必由之路。",
+    quote: "海纳百川，有容乃大。", quoteBy: "林则徐自勉联", tags: ["加入WTO", "北京奥运", "对外开放"]
+  },
+  {
+    id: "spacegames", ch: 6, year: "2003—2008", name: "飞天梦与奥运梦", tagline: "从太空第一步到百年奥运",
+    summary: "神舟五号圆了千年飞天梦，神舟七号迈出太空第一步；2008年，北京为世界奉献了一届无与伦比的奥运会。",
+    detail: [
+      "2003年10月15日，神舟五号载人飞船发射升空，杨利伟成为首位进入太空的中国航天员，中国成为世界上第三个独立掌握载人航天技术的国家。2008年9月27日，神舟七号航天员翟志刚完成中国首次太空出舱活动，在太空举起五星红旗。",
+      "2008年8月8日，第二十九届夏季奥林匹克运动会在北京开幕，中国为世界奉献了一届无与伦比的奥运会；同年5月，汶川特大地震发生后，全国人民众志成城、抗震救灾。从“神五”飞天到百年奥运，中国以自信从容的姿态走向世界舞台。"
+    ],
+    insight: "梦想的高度，取决于一个民族对自身的期许。把浪漫想象变成现实，要靠一代代人接续奋斗。",
+    quote: "同一个世界，同一个梦想。", quoteBy: "北京2008年奥运会主题口号", tags: ["神舟五号", "北京奥运", "抗震救灾"]
+  },
+  {
+    id: "expo", ch: 6, year: "2010", name: "上海世博会", tagline: "世界第二大经济体与城市新篇",
+    summary: "黄浦江畔，246个国家和国际组织共赴世博之约。同年，中国GDP超过日本，成为世界第二大经济体；总量第二，清醒仍在。",
+    detail: [
+      "2010年5月1日至10月31日，以“城市，让生活更美好”为主题的中国2010年上海世界博览会在黄浦江畔举行，246个国家和国际组织参展，参观者超过7300万人次，创下世博会历史纪录。",
+      "同年，中国国内生产总值约6.09万亿美元，超过日本，成为世界第二大经济体。这是中国改革开放几十年积累的结果，也意味着中国在世界经济格局中的分量显著上升。总量第二，不等于人均领先；发展不平衡不充分、关键核心技术受制于人等问题，仍提醒中国保持清醒、继续前行。"
+    ],
+    insight: "大国的成长，既要有总量跃升的底气，更要有直面短板的清醒。由大到强，靠的是高质量发展。",
+    quote: "城市，让生活更美好。", quoteBy: "中国2010年上海世界博览会主题", tags: ["上海世博会", "世界第二大经济体", "清醒"]
+  },
+
+  /* ================= 卷八 · 复兴征程 ================= */
+  {
+    id: "newera", ch: 7, year: "2012—2013", name: "新时代启航与“一带一路”", tagline: "为民族复兴，为世界谋大同",
+    summary: "党的十八大召开，中国特色社会主义进入新时代。2013年，“一带一路”倡议与人类命运共同体理念相继提出，回应世界之问。",
+    detail: [
+      "2012年11月，中国共产党第十八次全国代表大会召开，中国特色社会主义进入新时代。2013年，习近平主席先后提出共建“丝绸之路经济带”和“21世纪海上丝绸之路”的倡议；同年，中方提出构建人类命运共同体理念，为变乱交织的世界贡献中国智慧。",
+      "“一带一路”以政策沟通、设施联通、贸易畅通、资金融通、民心相通为重点，推动基础设施互联互通与经贸人文合作。从蒙内铁路、中老铁路到雅万高铁，一批合作项目在共建国家落地，共建“一带一路”成为广受欢迎的国际公共产品和国际合作平台。"
+    ],
+    insight: "一个大国的复兴，不是独善其身的崛起。把自身发展与世界共同发展结合起来，路才能越走越宽。",
+    quote: "空谈误国，实干兴邦。", quoteBy: "习近平", tags: ["新时代", "一带一路", "人类命运共同体"]
+  },
+  {
+    id: "superprojects", ch: 7, year: "2018—2019", name: "超级工程", tagline: "港珠澳大桥与大兴机场",
+    summary: "伶仃洋上，港珠澳大桥如长虹卧波；京畿大地，大兴机场似凤凰展翅。一项项超级工程，标注中国建造的新高度。",
+    detail: [
+      "2018年10月24日，港珠澳大桥正式通车。大桥全长约55公里，集桥、岛、隧于一体，是世界最长的跨海大桥，把香港、珠海、澳门三地更紧密地连在一起，为粤港澳大湾区建设注入强劲动力。",
+      "2019年9月25日，北京大兴国际机场正式投运。航站楼形如“凤凰展翅”，高铁从航站楼下方穿行，空铁联运在此衔接。从跨海长虹到大国门户，超级工程见证了中国建造的综合实力。"
+    ],
+    insight: "基础设施是国家的骨骼。每一项超级工程背后，都是规划能力、组织能力与制造实力的综合体现。",
+    quote: "逢山开路，遇水架桥，将改革进行到底。", quoteBy: "习近平二〇一八年新年贺词", tags: ["港珠澳大桥", "大兴机场", "中国建造"]
+  },
+  {
+    id: "beidou", ch: 7, year: "2020", name: "北斗组网与嫦娥五号", tagline: "九天之上，中国坐标",
+    summary: "北斗三号全球组网开通，嫦娥五号带回1731克月壤，“奋斗者”号坐底10909米。上九天揽月，下五洋捉鳖。",
+    detail: [
+      "2020年6月23日，北斗三号最后一颗全球组网卫星在西昌卫星发射中心升空；7月31日，北斗三号全球卫星导航系统正式开通，中国成为世界上第三个独立拥有全球卫星导航系统的国家。同年11月，嫦娥五号探测器发射，12月17日返回器携带1731克月球样品着陆内蒙古四子王旗，实现中国首次地外天体采样返回。",
+      "此外，2020年11月10日，“奋斗者”号全海深载人潜水器在马里亚纳海沟坐底10909米，刷新中国载人深潜新纪录。可上九天揽月，可下五洋捉鳖——这一年的中国，把探索的边界推向更远的苍穹与深海。"
+    ],
+    insight: "探索未知，既是为了星辰大海，也是为了脚下这片土地更美好的生活。科技自立自强，是国运所系。",
+    quote: "可上九天揽月，可下五洋捉鳖。", quoteBy: "毛泽东《水调歌头·重上井冈山》", tags: ["北斗三号", "嫦娥五号", "奋斗者号"]
+  },
+  {
+    id: "xiaokang", ch: 7, year: "2021", name: "全面建成小康社会", tagline: "千年梦想，今朝梦圆",
+    summary: "近一亿农村贫困人口全部脱贫，832个贫困县全部摘帽。千年小康梦圆，第一个百年奋斗目标实现；天问一号也踏上火星。",
+    detail: [
+      "2021年2月25日，全国脱贫攻坚总结表彰大会庄严宣告：中国脱贫攻坚战取得了全面胜利，现行标准下9899万农村贫困人口全部脱贫，832个贫困县全部摘帽，12.8万个贫困村全部出列，创造了彪炳史册的人间奇迹。",
+      "同年7月1日，庆祝中国共产党成立100周年大会举行，宣告中国全面建成小康社会，实现了第一个百年奋斗目标。也是在这一年，天问一号携“祝融号”火星车成功着陆火星，中国人首次踏上火星探测之旅。千年小康梦圆，百年征程新启。"
+    ],
+    insight: "全面小康一个也不能少。真正了不起的国运，是让最普通的人也能共享发展的阳光。",
+    quote: "民亦劳止，汔可小康。", quoteBy: "《诗经·大雅·民劳》", tags: ["脱贫攻坚", "全面小康", "天问一号"]
+  },
+  {
+    id: "station", ch: 7, year: "2022", name: "中国空间站与“双奥之城”", tagline: "天宫圆梦，一起向未来",
+    summary: "问天、梦天实验舱相继升空，中国空间站全面建成；北京冬奥会如约而至，北京成为世界首个“双奥之城”。",
+    detail: [
+      "2022年，中国空间站问天、梦天实验舱先后发射入轨，与天和核心舱组成“T”字构型，中国空间站全面建成，中国载人航天工程“三步走”发展战略圆满完成。从神舟载人飞行到航天员太空授课、在轨轮换，中国人的“太空家园”从蓝图变为现实。",
+      "同年2月，第二十四届冬季奥林匹克运动会在北京开幕，北京成为世界上首个既举办过夏奥会又举办过冬奥会的“双奥之城”。从“雪如意”到“冰丝带”，从“带动三亿人参与冰雪运动”到绿色办奥，中国向世界奉献了一届简约、安全、精彩的冬奥盛会。"
+    ],
+    insight: "从仰望星空到常驻太空，靠的是自主创新与举国协作。把关键核心技术掌握在自己手里，梦想才能稳步升空。",
+    quote: "一起向未来。", quoteBy: "北京2022年冬奥会和冬残奥会主题口号", tags: ["中国空间站", "北京冬奥", "双奥之城"]
+  },
+  {
+    id: "c919", ch: 7, year: "2023—2024", name: "C919与嫦娥六号", tagline: "大飞机翱翔，月背取壤",
+    summary: "C919投入商业运营，国产大邮轮扬帆出海；嫦娥六号带回1935.3克月背样品，实现人类首次月球背面采样返回。",
+    detail: [
+      "2023年5月28日，国产大型客机C919完成首次商业载客飞行，从上海虹桥飞抵北京首都国际机场，中国大飞机事业迈入商业化运营新阶段。2024年1月1日，国产首艘大型邮轮“爱达·魔都号”开启商业首航，中国集齐造船业“三颗明珠”。",
+      "2024年6月25日，嫦娥六号返回器携带1935.3克月球样品安全着陆，实现人类首次月球背面采样返回。同年6月30日，深中通道建成通车。从万米高空到38万公里外的月背，从伶仃洋上的跨海通道到国产大邮轮，中国制造不断刷新高度、深度与广度。"
+    ],
+    insight: "大国重器不是一天炼成的。它考验的是产业链的完整、耐心的投入，以及一代代工匠与工程师的接力。",
+    quote: "大鹏一日同风起，扶摇直上九万里。", quoteBy: "李白《上李邕》", tags: ["C919", "嫦娥六号", "深中通道"]
+  },
+  {
+    id: "tech2025", ch: 7, year: "2025", name: "中国智造与文化出海", tagline: "从DeepSeek到《哪吒2》",
+    summary: "DeepSeek以低成本推理能力震动全球AI界，人形机器人跑上马拉松、扭起秧歌，《哪吒2》登顶全球动画电影票房榜。",
+    detail: [
+      "2025年开年，国产大模型DeepSeek引发全球关注，以较低成本实现比肩世界一流水平的推理能力，推动人工智能加速走进寻常百姓家。春晚舞台上，人形机器人扭起东北秧歌；春天，全球首个人形机器人半程马拉松在北京开跑，“具身智能”从实验室走向现实。",
+      "同年，《哪吒之魔童闹海》全球票房突破150亿元人民币，登顶全球动画电影票房榜；以网络文学、网络游戏、网络影视剧为代表的文化“新三样”加速出海，中式茶饮、中国潮玩也在海外持续“圈粉”。从算法到机器人，从银幕到生活，一个创新奔涌、自信从容的中国，正在被世界重新认识。"
+    ],
+    insight: "自信的文化，既守得住根脉，也拿得出让世界眼前一亮的新创造。",
+    quote: "问渠那得清如许？为有源头活水来。", quoteBy: "朱熹《观书有感二首·其一》", tags: ["DeepSeek", "人形机器人", "哪吒2"]
+  },
+  {
+    id: "parade2025", ch: 7, year: "2025", name: "九三阅兵与福建舰入列", tagline: "铭记历史，守护和平",
+    summary: "纪念抗战胜利80周年大会在天安门广场隆重举行，多型新装备首次亮相；福建舰正式入列，中国海军迈入“三航母时代”。",
+    detail: [
+      "2025年9月3日，纪念中国人民抗日战争暨世界反法西斯战争胜利80周年大会在北京天安门广场隆重举行，并举行盛大阅兵。受阅部队以昂扬姿态接受检阅，多型新型装备首次亮相，向世界宣示中国捍卫国家主权、安全、发展利益，维护世界和平的坚定决心。",
+      "同年11月5日，中国第一艘电磁弹射型航空母舰福建舰在海南三亚某军港入列，中国海军正式迈入“三航母时代”。福建舰由我国完全自主设计建造，采用平直通长飞行甲板，配置电磁弹射和阻拦装置。从“小米加步枪”到航母编队，人民军队的跨越式发展，是国家繁荣与人民安宁的坚强保障。"
+    ],
+    insight: "能战方能止战。强国必须强军，军强才能国安；而中国始终是世界和平的建设者、全球发展的贡献者、国际秩序的维护者。",
+    quote: "铭记历史、缅怀先烈、珍爱和平、开创未来。", quoteBy: "纪念中国人民抗日战争暨世界反法西斯战争胜利80周年大会", tags: ["九三阅兵", "福建舰", "三航母时代"]
+  },
+  {
+    id: "now2026", ch: 7, year: "2026", name: "“十五五”开局", tagline: "此刻，长卷未完",
+    summary: "“十四五”圆满收官：2025年GDP达140.19万亿元，高铁营业里程突破5万公里。“十五五”大幕开启，下一笔由你写下。",
+    detail: [
+      "2025年，“十四五”规划圆满收官：全年国内生产总值达140.19万亿元，比上年增长5.0%；高铁营业里程突破5万公里，粮食产量达到1.43万亿斤。2026年，“十五五”规划开局，以中国式现代化全面推进强国建设、民族复兴伟业进入新的关键时期。",
+      "站在此刻回望，从良渚的稻作到北斗的星图，从甲骨上的卜辞到屏幕上的代码，五千年不过是一条奔流不息的长河。每一个宏大的国运时刻，都由无数普通人的坚韧、智慧与善意汇聚而成。长卷未完，下一笔，由你写下。"
+    ],
+    insight: "国运从来不是天上掉下来的运气，而是一代代人把选择做对、把事情做实的结果。你怎样，中国便怎样；你向何处去，未来便向何处去。",
+    quote: "雄关漫道真如铁，而今迈步从头越。", quoteBy: "毛泽东《忆秦娥·娄山关》", tags: ["十五五", "2026", "长卷未完"]
+  }
+];
+
+/* ===== 国运时刻 · 交互脚本 ===== */
+(function () {
+  "use strict";
+
+  var docEl = document.documentElement;
+  var body = document.body;
+  var reduceMotionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  var prefersReduced = !!(reduceMotionQuery && reduceMotionQuery.matches);
+  if (reduceMotionQuery) {
+    if (reduceMotionQuery.addEventListener) {
+      reduceMotionQuery.addEventListener("change", function (e) { prefersReduced = e.matches; refreshMotionDependent(); });
+    } else if (reduceMotionQuery.addListener) {
+      reduceMotionQuery.addListener(function (e) { prefersReduced = e.matches; refreshMotionDependent(); });
+    }
+  }
+  var motionRefreshFns = [];
+  function refreshMotionDependent() { motionRefreshFns.forEach(function (fn) { try { fn(); } catch (e) {} }); }
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function esc(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
+  }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function cnNum(n) {
+    var d = ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
+    if (n <= 10) return n === 10 ? "十" : d[n];
+    if (n < 20) return "十" + d[n - 10];
+    if (n < 100) { var t = Math.floor(n / 10), o = n % 10; return d[t] + "十" + (o ? d[o] : ""); }
+    return String(n);
+  }
+  function scrollToEl(el) {
+    if (!el) return;
+    el.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "start" });
+  }
+  function cssPx(name, fallback) {
+    var raw = getComputedStyle(docEl).getPropertyValue(name);
+    var num = parseFloat(raw);
+    return isNaN(num) ? fallback : num;
+  }
+
+  /* ---------- 数据整理 ---------- */
+  var flat = [];
+  CHAPTERS.forEach(function (ch, ci) {
+    ch._index = ci;
+    ch._items = [];
+    MOMENTS.forEach(function (m) {
+      if (m.ch === ci) {
+        m._no = flat.length + 1;
+        m._ci = ci;
+        m._local = ch._items.length;
+        flat.push(m);
+        ch._items.push(m);
+      }
+    });
+  });
+  var total = flat.length;
+  var chapterTotal = CHAPTERS.length;
+
+  /* ---------- 渲染时间轴、导航、星盘、目录 ---------- */
+  function renderAll() {
+    var statM = $("#statMoments");
+    var statC = $("#statChapters");
+    if (statM) statM.textContent = String(total);
+    if (statC) statC.textContent = String(chapterTotal);
+    var mmLabel = $(".mm-label");
+    if (mmLabel) mmLabel.textContent = cnNum(chapterTotal) + "卷 · " + cnNum(total) + "刻";
+
+    // 章节导航
+    var navInner = $("#chapterNavInner");
+    if (navInner) {
+      navInner.innerHTML = CHAPTERS.map(function (ch) {
+        return '<button type="button" data-target="' + esc(ch.id) + '" aria-label="卷' + esc(ch.num) + ' ' + esc(ch.title) + '，' + esc(ch.years) + '"><i>' + esc(ch.num) + '</i><span>' + esc(ch.short) + '</span></button>';
+      }).join("");
+    }
+
+    // 移动端目录章节
+    var mm = $("#mmChapters");
+    if (mm) {
+      mm.innerHTML = CHAPTERS.map(function (ch) {
+        return '<a class="mm-chapter-link" href="#' + esc(ch.id) + '" data-chapter-link="' + esc(ch.id) + '"><i>' + esc(ch.num) + '</i>' + esc(ch.short) + '</a>';
+      }).join("");
+    }
+
+    // 时间轴主体
+    var wrap = $("#timelineChapters");
+    if (wrap) {
+      wrap.innerHTML = CHAPTERS.map(function (ch, ci) {
+        var n = ch._items.length;
+        var out = '';
+        out += '<section class="chapter" id="' + esc(ch.id) + '" data-chapter="' + ci + '" style="--ch-accent:' + esc(ch.accent) + '">';
+        out += '<header class="chapter-head reveal">';
+        out += '<span class="chapter-watermark" aria-hidden="true">' + esc(ch.num) + '</span>';
+        out += '<div class="chapter-meta"><span class="chapter-badge">卷 ' + esc(ch.num) + '</span><span class="chapter-en">CHAPTER ' + esc(ch.en) + '</span><span class="chapter-motto">' + esc(ch.motto) + '</span></div>';
+        out += '<h2 class="chapter-title">' + esc(ch.title) + '</h2>';
+        out += '<p class="chapter-years">' + esc(ch.years) + '</p>';
+        out += '<p class="chapter-lead">' + esc(ch.lead) + '</p>';
+        out += '<span class="chapter-count">本卷 · ' + cnNum(n) + '刻</span>';
+        out += '</header><div class="moment-list">';
+        ch._items.forEach(function (m, li) {
+          var side = li % 2 === 0 ? "left" : "right";
+          var delay = Math.min(li * 0.06, 0.18).toFixed(2);
+          out += '<article class="moment reveal" data-side="' + side + '" data-index="' + (m._no - 1) + '" data-id="' + esc(m.id) + '" style="--delay:' + delay + 's">';
+          out += '<div class="moment-node" aria-hidden="true"></div>';
+          out += '<div class="moment-card" role="button" tabindex="0" aria-haspopup="dialog" aria-label="展开细读：' + esc(m.year) + '，' + esc(m.name) + '">';
+          out += '<div class="moment-top"><span class="moment-year">' + esc(m.year) + '</span><span class="moment-tag">第 ' + pad2(m._no) + ' 刻</span></div>';
+          out += '<h3 class="moment-name">' + esc(m.name) + '</h3>';
+          out += '<p class="moment-tagline">' + esc(m.tagline) + '</p>';
+          out += '<p class="moment-summary">' + esc(m.summary) + '</p>';
+          out += '<div class="moment-foot"><div class="moment-tags">';
+          (m.tags || []).forEach(function (t) { out += '<span>' + esc(t) + '</span>'; });
+          out += '</div><span class="moment-more">展开细读<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>';
+          out += '</div></article>';
+        });
+        out += '</div></section>';
+        return out;
+      }).join("");
+    }
+
+    // 星盘节点与标签
+    var dial = $("#heroDial");
+    var nodesWrap = $("#dialNodes");
+    var labelsWrap = $("#dialLabels");
+    if (dial && nodesWrap && labelsWrap) {
+      nodesWrap.innerHTML = CHAPTERS.map(function (ch) {
+        return '<button type="button" class="dial-node" data-chapter="' + esc(ch.id) + '" aria-label="' + esc(ch.num) + ' · ' + esc(ch.title) + '，' + esc(ch.years) + '，点击进入">' + esc(ch.num) + '</button>';
+      }).join("");
+      labelsWrap.innerHTML = CHAPTERS.map(function (ch) {
+        return '<span class="dial-label" data-label="' + esc(ch.id) + '">' + esc(ch.short) + '</span>';
+      }).join("");
+      CHAPTERS.forEach(function (ch) {
+        ch._node = nodesWrap.querySelector('[data-chapter="' + ch.id + '"]');
+        ch._label = labelsWrap.querySelector('[data-label="' + ch.id + '"]');
+      });
+    }
+    var cap = $("#dialCaption"), yrs = $("#dialYears");
+    if (cap) { cap.textContent = cnNum(chapterTotal) + "卷 · " + cnNum(total) + "刻"; cap.dataset.default = cap.textContent; }
+    if (yrs) { yrs.textContent = "上下五千年 · 国运时刻"; yrs.dataset.default = yrs.textContent; }
+  }
+
+  /* ---------- 星盘布局与联动 ---------- */
+  var dialHot = null;
+  function setupDial() {
+    var dial = $("#heroDial");
+    if (!dial) return;
+    var nodesWrap = $("#dialNodes");
+    var labelsWrap = $("#dialLabels");
+    var cap = $("#dialCaption");
+    var yrs = $("#dialYears");
+    var nodes = $$(".dial-node", dial);
+    if (!nodes.length) return;
+
+    function positionDial() {
+      var size = dial.clientWidth;
+      if (!size) return;
+      var rNode = size * 0.4;
+      var rLabel = size * 0.262;
+      CHAPTERS.forEach(function (ch, i) {
+        var angle = -Math.PI / 2 + i * Math.PI / 4;
+        if (ch._node) {
+          ch._node.style.left = (size / 2 + rNode * Math.cos(angle)).toFixed(2) + "px";
+          ch._node.style.top = (size / 2 + rNode * Math.sin(angle)).toFixed(2) + "px";
+        }
+        if (ch._label) {
+          ch._label.style.left = (size / 2 + rLabel * Math.cos(angle)).toFixed(2) + "px";
+          ch._label.style.top = (size / 2 + rLabel * Math.sin(angle)).toFixed(2) + "px";
+        }
+      });
+    }
+
+    function setHot(ch) {
+      if (dialHot === ch) return;
+      dialHot = ch;
+      CHAPTERS.forEach(function (c) {
+        if (c._node) c._node.classList.toggle("is-hot", c === ch);
+        if (c._label) c._label.classList.toggle("is-hot", c === ch);
+      });
+      if (ch) {
+        if (cap) cap.textContent = ch.num + " · " + ch.title;
+        if (yrs) yrs.textContent = ch.dialYears || ch.years;
+      } else {
+        if (cap) cap.textContent = cap.dataset.default || "";
+        if (yrs) yrs.textContent = yrs.dataset.default || "";
+      }
+    }
+    function maybeReset() {
+      window.setTimeout(function () {
+        var hover = false;
+        try { hover = dial.matches(":hover"); } catch (e) {}
+        var active = nodesWrap && nodesWrap.contains(document.activeElement);
+        if (!hover && !active) setHot(null);
+      }, 0);
+    }
+
+    CHAPTERS.forEach(function (ch) {
+      if (!ch._node) return;
+      ch._node.addEventListener("mouseenter", function () { setHot(ch); });
+      ch._node.addEventListener("focus", function () { setHot(ch); });
+      ch._node.addEventListener("mouseleave", maybeReset);
+      ch._node.addEventListener("blur", maybeReset);
+      ch._node.addEventListener("click", function () {
+        setHot(ch);
+        scrollToEl(document.getElementById(ch.id));
+      });
+    });
+    dial.addEventListener("mouseleave", maybeReset);
+    if (labelsWrap) labelsWrap.setAttribute("aria-hidden", "true");
+    positionDial();
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(positionDial).observe(dial);
+    } else {
+      window.addEventListener("resize", positionDial);
+    }
+  }
+
+  /* ---------- 章节导航 / 目录 / 顶栏 ---------- */
+  var menuOpen = false;
+  var menuToggle = $("#menuToggle");
+  var mobileMenu = $("#mobileMenu");
+  function setMenu(open, returnFocus) {
+    if (!menuToggle || !mobileMenu) return;
+    menuOpen = open;
+    menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    menuToggle.setAttribute("aria-label", open ? "关闭目录" : "打开目录");
+    mobileMenu.classList.toggle("open", open);
+    mobileMenu.setAttribute("aria-hidden", open ? "false" : "true");
+    docEl.classList.toggle("menu-open", open);
+    body.classList.toggle("menu-open", open);
+    if (open) {
+      window.setTimeout(function () {
+        if (!menuOpen) return;
+        var first = mobileMenu.querySelector("a");
+        if (first) { try { first.focus({ preventScroll: true }); } catch (e) { first.focus(); } }
+      }, 280);
+    } else if (returnFocus && menuToggle) {
+      try { menuToggle.focus({ preventScroll: true }); } catch (e) { menuToggle.focus(); }
+    }
+  }
+  function setupMenu() {
+    if (!menuToggle || !mobileMenu) return;
+    menuToggle.addEventListener("click", function () { setMenu(!menuOpen); });
+    mobileMenu.addEventListener("click", function (e) {
+      var a = e.target.closest("a");
+      if (a) setMenu(false, false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && menuOpen) { setMenu(false, true); }
+    });
+    window.addEventListener("resize", function () {
+      if (menuOpen && window.innerWidth > 960) setMenu(false, false);
+    });
+  }
+
+  function setupChapterNav() {
+    var navInner = $("#chapterNavInner");
+    if (!navInner) return;
+    navInner.addEventListener("click", function (e) {
+      var btn = e.target.closest("button[data-target]");
+      if (!btn) return;
+      scrollToEl(document.getElementById(btn.dataset.target));
+    });
+  }
+
+  /* ---------- 滚动相关：顶栏、进度、轨道、章节高亮 ---------- */
+  var scrollBar = $("#scrollBar");
+  var header = $("#siteHeader");
+  var railFill = $("#railFill");
+  var timelineBody = $("#timelineBody");
+  var chapters = [];
+  var navButtons = [];
+  var activeChapter = -1;
+  var scrollTicking = false;
+
+  function setActiveChapter(index) {
+    if (index === activeChapter) return;
+    activeChapter = index;
+    navButtons.forEach(function (btn, i) {
+      var on = i === index;
+      btn.classList.toggle("active", on);
+      if (on) btn.setAttribute("aria-current", "true"); else btn.removeAttribute("aria-current");
+    });
+    var navInner = $("#chapterNavInner");
+    var btn = navButtons[index];
+    if (navInner && btn && navInner.scrollWidth > navInner.clientWidth + 4) {
+      var nr = navInner.getBoundingClientRect();
+      var br = btn.getBoundingClientRect();
+      var target = navInner.scrollLeft + (br.left - nr.left) - (navInner.clientWidth - br.width) / 2;
+      navInner.scrollTo({ left: Math.max(0, target), behavior: prefersReduced ? "auto" : "smooth" });
+    }
+  }
+
+  function updateScrollUI() {
+    var y = window.scrollY || window.pageYOffset || 0;
+    if (header) header.classList.toggle("scrolled", y > 24);
+    var doc = docEl;
+    var maxScroll = doc.scrollHeight - window.innerHeight;
+    var progress = maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0;
+    if (scrollBar) scrollBar.style.transform = "scaleX(" + progress.toFixed(4) + ")";
+
+    if (timelineBody && railFill) {
+      var rect = timelineBody.getBoundingClientRect();
+      var focusY = window.innerHeight * 0.5;
+      var fill = Math.max(0, Math.min(rect.height, focusY - rect.top));
+      railFill.style.height = fill.toFixed(1) + "px";
+    }
+
+    if (chapters.length) {
+      var offset = cssPx("--header-h", 72) + cssPx("--chapternav-h", 56) + 76;
+      var current = 0;
+      for (var i = 0; i < chapters.length; i++) {
+        if (chapters[i].getBoundingClientRect().top <= offset) current = i;
+      }
+      setActiveChapter(current);
+    }
+  }
+  function requestScrollUI() {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    window.requestAnimationFrame(function () {
+      scrollTicking = false;
+      updateScrollUI();
+    });
+  }
+  function setupScroll() {
+    chapters = $$(".chapter");
+    navButtons = $$("#chapterNavInner button");
+    window.addEventListener("scroll", requestScrollUI, { passive: true });
+    window.addEventListener("resize", requestScrollUI);
+    window.addEventListener("load", requestScrollUI);
+    updateScrollUI();
+  }
+
+  /* ---------- 显现动效 ---------- */
+  function setupReveal() {
+    var items = $$(".reveal");
+    if (!items.length) return;
+    if (prefersReduced || !("IntersectionObserver" in window)) {
+      items.forEach(function (el) { el.classList.add("in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.07, rootMargin: "0px 0px -5% 0px" });
+    items.forEach(function (el) { io.observe(el); });
+    // 若页面通过锚点直接定位，补显视口内元素
+    window.setTimeout(function () {
+      items.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight * 0.94 && r.bottom > 0) el.classList.add("in");
+      });
+    }, 300);
+  }
+
+  /* ---------- 细读卷轴弹层 ---------- */
+  var dialog = null;
+  var currentMoment = -1;
+  var lastTrigger = null;
+  function setupDialog() {
+    dialog = $("#momentDialog");
+    if (!dialog) return;
+    var closeBtn = $("#dialogClose");
+    var bodyEl = $("#dialogBody");
+
+    function updateDialog(i) {
+      var m = flat[i];
+      if (!m) return;
+      var ch = CHAPTERS[m.ch];
+      dialog.style.setProperty("--dlg-accent", ch.accent);
+      $("#dlgSeal").textContent = ch.num;
+      $("#dlgMeta").textContent = "国运时刻 · 第 " + pad2(i + 1) + " 刻 / " + total;
+      $("#dlgYear").innerHTML = esc(m.year).replace(/\s\/\s/g, "<br>").replace(/—/g, "—<wbr>");
+      $("#dlgChapter").textContent = ch.num + " · " + ch.title;
+      $("#dlgCount").textContent = "第 " + pad2(i + 1) + " 刻 · 共 " + total + " 刻";
+      $("#dlgTags").innerHTML = (m.tags || []).map(function (t) { return "<span># " + esc(t) + "</span>"; }).join("");
+      $("#dlgTagline").textContent = m.tagline;
+      $("#dlgTitle").textContent = m.name;
+      $("#dlgDetail").innerHTML = (m.detail || []).map(function (p) {
+        var cls = /^[\u4e00-\u9fff]/.test(p) ? "" : ' class="no-dropcap"';
+        return "<p" + cls + ">" + esc(p) + "</p>";
+      }).join("");
+      $("#dlgInsight").textContent = m.insight;
+      $("#dlgQuote").textContent = m.quote;
+      $("#dlgQuoteBy").textContent = "—— " + m.quoteBy;
+      var prev = flat[(i - 1 + total) % total];
+      var next = flat[(i + 1) % total];
+      $("#dlgPrevName").textContent = pad2(prev._no) + " · " + prev.name;
+      $("#dlgNextName").textContent = pad2(next._no) + " · " + next.name;
+      $("#dlgPrev").setAttribute("aria-label", "上一刻：" + prev.year + "，" + prev.name);
+      $("#dlgNext").setAttribute("aria-label", "下一刻：" + next.year + "，" + next.name);
+      currentMoment = i;
+      if (bodyEl) bodyEl.scrollTop = 0;
+    }
+
+    function openMoment(i, trigger) {
+      if (i < 0 || i >= total) return;
+      lastTrigger = trigger || null;
+      updateDialog(i);
+      if (typeof dialog.showModal === "function") {
+        if (!dialog.open) dialog.showModal();
+      } else {
+        dialog.setAttribute("open", "");
+      }
+      docEl.classList.add("modal-open");
+      body.classList.add("modal-open");
+      window.setTimeout(function () {
+        if (closeBtn) { try { closeBtn.focus({ preventScroll: true }); } catch (e) { closeBtn.focus(); } }
+      }, 60);
+    }
+
+    function closeMoment() {
+      if (typeof dialog.close === "function") {
+        if (dialog.open) dialog.close();
+      } else {
+        dialog.removeAttribute("open");
+        dialog.dispatchEvent(new Event("close"));
+      }
+    }
+
+    // 卡片点击 / 键盘
+    var timeline = $("#timelineChapters");
+    if (timeline) {
+      timeline.addEventListener("click", function (e) {
+        var card = e.target.closest(".moment-card");
+        if (!card) return;
+        var holder = card.closest(".moment");
+        var idx = parseInt(holder && holder.dataset.index, 10);
+        if (!isNaN(idx)) openMoment(idx, card);
+      });
+      timeline.addEventListener("keydown", function (e) {
+        if (e.key !== "Enter" && e.key !== " " && e.key !== "Spacebar") return;
+        var card = e.target.closest(".moment-card");
+        if (!card) return;
+        e.preventDefault();
+        var holder = card.closest(".moment");
+        var idx = parseInt(holder && holder.dataset.index, 10);
+        if (!isNaN(idx)) openMoment(idx, card);
+      });
+    }
+
+    if (closeBtn) closeBtn.addEventListener("click", closeMoment);
+    $("#dlgPrev").addEventListener("click", function () {
+      if (currentMoment >= 0) updateDialog((currentMoment - 1 + total) % total);
+    });
+    $("#dlgNext").addEventListener("click", function () {
+      if (currentMoment >= 0) updateDialog((currentMoment + 1) % total);
+    });
+    dialog.addEventListener("click", function (e) { if (e.target === dialog) closeMoment(); });
+    dialog.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        if (currentMoment >= 0) updateDialog((currentMoment - 1 + total) % total);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        if (currentMoment >= 0) updateDialog((currentMoment + 1) % total);
+      } else if (e.key === "Escape" && typeof dialog.showModal !== "function") {
+        closeMoment();
+      }
+    });
+    dialog.addEventListener("close", function () {
+      docEl.classList.remove("modal-open");
+      body.classList.remove("modal-open");
+      if (lastTrigger && typeof lastTrigger.focus === "function") {
+        try { lastTrigger.focus({ preventScroll: true }); } catch (e) {}
+      }
+      lastTrigger = null;
+    });
+  }
+
+  /* ---------- 星空 Canvas ---------- */
+  function StarField(canvas, options) {
+    this.canvas = canvas;
+    this.ctx = canvas.getContext("2d");
+    this.opts = Object.assign({ alpha: 1, interactive: false, seed: 0 }, options || {});
+    this.stars = [];
+    this.extra = [];
+    this.w = 0; this.h = 0; this.dpr = 1;
+    this.raf = 0;
+    this.visible = true;
+    this.t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+    var self = this;
+    this._tick = function (t) { self.tick(t); };
+    this._resize = function () { self.resize(); };
+    this.resize();
+    if ("ResizeObserver" in window) new ResizeObserver(this._resize).observe(canvas);
+    else window.addEventListener("resize", this._resize);
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        self.visible = entries[0].isIntersecting;
+        if (self.visible) self.start();
+      }, { threshold: 0.01 });
+      io.observe(canvas);
+    }
+    this.start();
+    motionRefreshFns.push(function () { self.refresh(); });
+  }
+  StarField.prototype.makeStar = function () {
+    return {
+      x: Math.random(), y: Math.random(),
+      r: 0.35 + Math.random() * 1.05,
+      a: 0.2 + Math.random() * 0.62,
+      speed: 0.25 + Math.random() * 1.1,
+      phase: Math.random() * Math.PI * 2,
+      warm: Math.random() < 0.24
+    };
+  };
+  StarField.prototype.resize = function () {
+    var rect = this.canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+    this.w = rect.width; this.h = rect.height;
+    this.canvas.width = Math.max(1, Math.round(this.w * this.dpr));
+    this.canvas.height = Math.max(1, Math.round(this.h * this.dpr));
+    this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    var count = Math.round(Math.min(210, Math.max(42, (this.w * this.h) / 8600)));
+    var stars = [];
+    for (var i = 0; i < count; i++) stars.push(this.makeStar());
+    this.stars = stars;
+    this.render((window.performance && performance.now) ? performance.now() : Date.now());
+  };
+  StarField.prototype.addExtra = function (animate) {
+    var star = {
+      x: this.opts.interactive ? 0.08 + Math.random() * 0.84 : Math.random(),
+      y: 0.06 + Math.random() * 0.62,
+      r: 1.55 + Math.random() * 1.15,
+      phase: Math.random() * Math.PI * 2,
+      born: animate ? ((window.performance && performance.now) ? performance.now() : Date.now()) : -1e9
+    };
+    this.extra.push(star);
+    if (this.extra.length > 38) this.extra.shift();
+    this.refresh();
+  };
+  StarField.prototype.render = function (time) {
+    var ctx = this.ctx;
+    if (!ctx || !this.w || !this.h) return;
+    ctx.clearRect(0, 0, this.w, this.h);
+    var now = (window.performance && performance.now) ? performance.now() : Date.now();
+    var t = prefersReduced ? 0 : (now - this.t0) / 1000;
+    var alphaBase = this.opts.alpha || 1;
+    for (var i = 0; i < this.stars.length; i++) {
+      var s = this.stars[i];
+      var tw = prefersReduced ? 1 : 0.64 + 0.36 * Math.sin(t * s.speed + s.phase);
+      var alpha = s.a * tw * alphaBase;
+      var x = s.x * this.w, y = s.y * this.h;
+      if (s.r > 1.0) {
+        ctx.beginPath();
+        ctx.arc(x, y, s.r * 3.1, 0, Math.PI * 2);
+        ctx.fillStyle = s.warm ? "rgba(246,211,155," + (alpha * 0.11).toFixed(3) + ")" : "rgba(225,226,214," + (alpha * 0.08).toFixed(3) + ")";
+        ctx.fill();
+      }
+      ctx.beginPath();
+      ctx.arc(x, y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = s.warm ? "rgba(246,211,155," + alpha.toFixed(3) + ")" : "rgba(228,228,216," + alpha.toFixed(3) + ")";
+      ctx.fill();
+    }
+    for (var j = 0; j < this.extra.length; j++) this.drawExtra(ctx, this.extra[j], t, now);
+  };
+  StarField.prototype.drawExtra = function (ctx, s, t, now) {
+    var x = s.x * this.w, y = s.y * this.h;
+    var tw = prefersReduced ? 1 : 0.72 + 0.28 * Math.sin(t * 1.35 + s.phase);
+    var age = Math.max(0, (now - s.born) / 1000);
+    var halo = ctx.createRadialGradient(x, y, 0, x, y, s.r * 10);
+    halo.addColorStop(0, "rgba(255,236,183," + (0.72 * tw).toFixed(3) + ")");
+    halo.addColorStop(0.24, "rgba(243,190,104," + (0.3 * tw).toFixed(3) + ")");
+    halo.addColorStop(1, "rgba(243,190,104,0)");
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc(x, y, s.r * 10, 0, Math.PI * 2);
+    ctx.fill();
+    var len = s.r * (prefersReduced ? 4.4 : 4.4 + 0.9 * tw);
+    ctx.strokeStyle = "rgba(255,228,170," + (0.55 * tw).toFixed(3) + ")";
+    ctx.lineWidth = 0.8;
+    ctx.beginPath();
+    ctx.moveTo(x - len, y); ctx.lineTo(x + len, y);
+    ctx.moveTo(x, y - len * 1.25); ctx.lineTo(x, y + len * 1.25);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(x, y, Math.min(2.2, s.r), 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(255,247,222," + (0.96 * tw).toFixed(3) + ")";
+    ctx.fill();
+    if (!prefersReduced && age < 1.9) {
+      var p = age / 1.9;
+      ctx.beginPath();
+      ctx.arc(x, y, 4 + p * 52, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(255,218,150," + ((1 - p) * 0.62).toFixed(3) + ")";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+  };
+  StarField.prototype.start = function () {
+    if (!this.raf) this.raf = window.requestAnimationFrame(this._tick);
+  };
+  StarField.prototype.tick = function (time) {
+    this.raf = 0;
+    this.render(time);
+    if (this.visible && !prefersReduced) this.raf = window.requestAnimationFrame(this._tick);
+  };
+  StarField.prototype.refresh = function () {
+    if (prefersReduced) { this.render(); return; }
+    if (this.visible) this.start();
+  };
+
+  /* ---------- Toast / 声景 / 星火 ---------- */
+  var toastTimer = null;
+  function showToast(message) {
+    var toast = $("#toast");
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add("show");
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { toast.classList.remove("show"); }, 3000);
+  }
+
+  function RiverSound() {
+    this.ctx = null;
+    this.master = null;
+    this.padGain = null;
+    this.timer = null;
+    this.on = false;
+    this.walk = 4;
+    this.count = 0;
+  }
+  RiverSound.prototype.init = function (AC) {
+    this.ctx = new AC();
+    var ctx = this.ctx;
+    this.master = ctx.createGain();
+    this.master.gain.value = 0;
+    var comp = ctx.createDynamicsCompressor();
+    if (comp.threshold) comp.threshold.value = -20;
+    comp.knee.value = 20; comp.ratio.value = 3;
+    this.master.connect(comp);
+    comp.connect(ctx.destination);
+    // 生成的混响
+    var len = Math.floor(ctx.sampleRate * 2.7);
+    var impulse = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (var ch = 0; ch < 2; ch++) {
+      var data = impulse.getChannelData(ch);
+      for (var i = 0; i < len; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.7);
+      }
+    }
+    this.reverb = ctx.createConvolver();
+    this.reverb.buffer = impulse;
+    var wet = ctx.createGain();
+    wet.gain.value = 0.24;
+    this.reverb.connect(wet);
+    wet.connect(this.master);
+    // 低音底色
+    this.padGain = ctx.createGain();
+    this.padGain.gain.value = 0;
+    var padFilter = ctx.createBiquadFilter();
+    padFilter.type = "lowpass";
+    padFilter.frequency.value = 380;
+    this.padGain.connect(padFilter);
+    padFilter.connect(this.master);
+    [73.42, 110, 146.83].forEach(function (freq, idx) {
+      var osc = ctx.createOscillator();
+      osc.type = idx === 2 ? "sine" : "triangle";
+      osc.frequency.value = freq;
+      var g = ctx.createGain();
+      g.gain.value = [0.5, 0.26, 0.12][idx];
+      osc.connect(g); g.connect(this.padGain);
+      osc.start();
+    }, this);
+    var lfo = ctx.createOscillator();
+    lfo.frequency.value = 0.06;
+    var lfoGain = ctx.createGain();
+    lfoGain.gain.value = 0.011;
+    lfo.connect(lfoGain); lfoGain.connect(this.padGain.gain);
+    lfo.start();
+  };
+  RiverSound.prototype.start = function () {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return Promise.reject(new Error("AudioContext not supported"));
+    if (!this.ctx) this.init(AC);
+    var self = this;
+    var go = function () {
+      if (!self.ctx) return;
+      var now = self.ctx.currentTime;
+      self.master.gain.cancelScheduledValues(now);
+      self.master.gain.setTargetAtTime(0.16, now, 0.7);
+      self.padGain.gain.cancelScheduledValues(now);
+      self.padGain.gain.setTargetAtTime(0.058, now, 1.3);
+      self.on = true;
+      window.clearTimeout(self.timer);
+      self.playNote();
+    };
+    if (this.ctx.state === "suspended") {
+      return this.ctx.resume().then(go);
+    }
+    go();
+    return Promise.resolve();
+  };
+  RiverSound.prototype.stop = function () {
+    this.on = false;
+    window.clearTimeout(this.timer);
+    this.timer = null;
+    if (!this.ctx) return Promise.resolve();
+    var self = this;
+    var now = this.ctx.currentTime;
+    this.master.gain.cancelScheduledValues(now);
+    this.master.gain.setTargetAtTime(0.0001, now, 0.25);
+    this.padGain.gain.cancelScheduledValues(now);
+    this.padGain.gain.setTargetAtTime(0.0001, now, 1.2);
+    window.setTimeout(function () {
+      if (!self.on && self.ctx && self.ctx.state === "running") {
+        try { self.ctx.suspend(); } catch (e) {}
+      }
+    }, 850);
+    return Promise.resolve();
+  };
+  RiverSound.prototype.playNote = function () {
+    if (!this.on || !this.ctx) return;
+    var ctx = this.ctx;
+    var now = ctx.currentTime + 0.04;
+    // D 调五声音阶：宫商角徵羽
+    var pent = [146.83, 164.81, 185.0, 220.0, 246.94, 293.66, 329.63, 369.99, 440.0, 493.88, 587.33, 659.25];
+    var steps = [-2, -1, -1, 0, 1, 1, 2];
+    var step = steps[Math.floor(Math.random() * steps.length)];
+    this.walk = Math.max(0, Math.min(pent.length - 1, this.walk + step));
+    var freq = pent[this.walk];
+    var dur = 2.7 + Math.random() * 1.3;
+    var gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.13 + Math.random() * 0.04, now + 0.022);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    var osc = ctx.createOscillator();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(freq, now);
+    var osc2 = ctx.createOscillator();
+    osc2.type = "sine";
+    osc2.frequency.setValueAtTime(freq * 2.003, now);
+    var g2 = ctx.createGain();
+    g2.gain.value = 0.15;
+    var filter = ctx.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(Math.min(3000, freq * 7), now);
+    filter.Q.value = 0.5;
+    // 轻微音高呼吸
+    var lfo = ctx.createOscillator();
+    lfo.frequency.value = 4.4 + Math.random() * 0.8;
+    var lfoGain = ctx.createGain();
+    lfoGain.gain.setValueAtTime(0, now);
+    lfoGain.gain.linearRampToValueAtTime(freq * 0.0038, now + dur * 0.55);
+    lfo.connect(lfoGain);
+    lfoGain.connect(osc.frequency);
+    osc.connect(filter);
+    filter.connect(gain);
+    osc2.connect(g2);
+    g2.connect(gain);
+    gain.connect(this.master);
+    gain.connect(this.reverb);
+    osc.start(now); osc2.start(now);
+    osc.stop(now + dur + 0.08); osc2.stop(now + dur + 0.08);
+    lfo.start(now); lfo.stop(now + dur + 0.1);
+    osc.onended = function () {
+      try { gain.disconnect(); filter.disconnect(); g2.disconnect(); } catch (e) {}
+    };
+    this.count++;
+    var self = this;
+    window.clearTimeout(this.timer);
+    var pause = (this.count % 5 === 0) ? (3600 + Math.random() * 1600) : (2200 + Math.random() * 1700);
+    this.timer = window.setTimeout(function () {
+      if (!self.on) return;
+      if (self.count % 5 === 0) self.walk = 3 + Math.floor(Math.random() * 4);
+      self.playNote();
+    }, dur * 1000 * 0.55 + pause);
+  };
+
+  function setupSound() {
+    var btn = $("#soundToggle");
+    if (!btn) return;
+    var label = $(".sound-label", btn);
+    var sound = new RiverSound();
+    function setUI(on) {
+      btn.classList.toggle("is-on", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.setAttribute("aria-label", on ? "关闭氛围声景" : "开启氛围声景：听见长河");
+      if (label) label.textContent = on ? "关闭声景" : "听见长河";
+    }
+    btn.addEventListener("click", function () {
+      var on = btn.getAttribute("aria-pressed") === "true";
+      if (on) {
+        sound.stop();
+        setUI(false);
+      } else {
+        sound.start().then(function () {
+          setUI(true);
+          showToast("已开启氛围声景 · 建议佩戴耳机，静听长河");
+        }).catch(function () {
+          setUI(false);
+          showToast("当前环境暂不支持播放氛围声景");
+        });
+      }
+    });
+  }
+
+  var nowStarField = null;
+  function setupSparks() {
+    var btn = $("#sparkBtn");
+    var countEl = $("#sparkCount");
+    var btnText = $("#sparkBtnText");
+    var area = $(".spark-area");
+    if (!btn || !countEl) return;
+    var KEY = "guoyun_sparks_v1";
+    var sparks = 0;
+    try {
+      var saved = window.localStorage ? window.localStorage.getItem(KEY) : null;
+      sparks = Math.max(0, Math.min(99999, parseInt(saved, 10) || 0));
+    } catch (e) { sparks = 0; }
+    function renderCount() {
+      countEl.innerHTML = '你已为下一个五千年点亮 <strong>' + sparks + '</strong> 颗星火';
+      if (btnText) btnText.textContent = sparks > 0 ? "再点亮一颗" : "点亮一颗星火";
+    }
+    renderCount();
+    // 回访者：续显此前点亮的星火
+    if (nowStarField && sparks > 0) {
+      var seed = Math.min(sparks, 10);
+      for (var i = 0; i < seed; i++) nowStarField.addExtra(false);
+    }
+    btn.addEventListener("click", function (event) {
+      sparks++;
+      renderCount();
+      try { if (window.localStorage) window.localStorage.setItem(KEY, String(sparks)); } catch (e) {}
+      if (nowStarField) nowStarField.addExtra(true);
+      // 按钮周围的星屑
+      if (area && !prefersReduced) {
+        var cx = btn.offsetLeft + btn.offsetWidth / 2;
+        var cy = btn.offsetTop + btn.offsetHeight / 2;
+        var count = 12;
+        for (var j = 0; j < count; j++) {
+          var dot = document.createElement("span");
+          dot.className = "spark-burst";
+          var angle = (Math.PI * 2 * j) / count + Math.random() * 0.4;
+          var dist = 34 + Math.random() * 44;
+          dot.style.left = cx + "px";
+          dot.style.top = cy + "px";
+          dot.style.setProperty("--bx", (Math.cos(angle) * dist).toFixed(1) + "px");
+          dot.style.setProperty("--by", (Math.sin(angle) * dist - 8).toFixed(1) + "px");
+          dot.style.animationDelay = (Math.random() * 0.12).toFixed(2) + "s";
+          area.appendChild(dot);
+          (function (node) { window.setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 1250); })(dot);
+        }
+      }
+      showToast(sparks === 1 ? "星火已点亮 · 下一个五千年，我们共同续写" : "又一颗星火，汇入五千年长河");
+    });
+  }
+
+  /* ---------- 此刻时钟与页脚年份 ---------- */
+  function setupClock() {
+    var dateEl = $("#liveDate"), timeEl = $("#liveTime"), daysEl = $("#daysSince"), yearEl = $("#footerYear");
+    var weekdays = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+    var fmt = null;
+    try {
+      fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" });
+    } catch (e) { fmt = null; }
+    function tick() {
+      var now = new Date();
+      var p = {};
+      if (fmt) {
+        try {
+          fmt.formatToParts(now).forEach(function (part) { if (part.type !== "literal") p[part.type] = part.value; });
+        } catch (e) { p = {}; }
+      }
+      var y = parseInt(p.year, 10), mo = parseInt(p.month, 10), d = parseInt(p.day, 10);
+      var hh = p.hour === "24" ? "00" : p.hour, mm = p.minute, ss = p.second;
+      if (!y || !mo || !d) {
+        y = now.getFullYear(); mo = now.getMonth() + 1; d = now.getDate();
+        hh = pad2(now.getHours()); mm = pad2(now.getMinutes()); ss = pad2(now.getSeconds());
+      } else {
+        hh = pad2(parseInt(hh, 10) || 0); mm = pad2(parseInt(mm, 10) || 0); ss = pad2(parseInt(ss, 10) || 0);
+      }
+      var weekday = weekdays[new Date(Date.UTC(y, mo - 1, d)).getUTCDay()];
+      if (dateEl) dateEl.textContent = y + "年" + mo + "月" + d + "日 · " + weekday;
+      if (timeEl) timeEl.textContent = hh + ":" + mm + ":" + ss;
+      if (daysEl) {
+        var days = Math.max(0, Math.floor((Date.UTC(y, mo - 1, d) - Date.UTC(1949, 9, 1)) / 86400000));
+        daysEl.textContent = String(days).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      }
+      if (yearEl) yearEl.textContent = String(y);
+    }
+    tick();
+    window.setInterval(tick, 1000);
+  }
+
+  /* ---------- 启动 ---------- */
+  function boot() {
+    renderAll();
+    setupDial();
+    setupDialog();
+    setupMenu();
+    setupChapterNav();
+    setupReveal();
+    setupScroll();
+    setupSound();
+    setupClock();
+    var heroStars = $("#heroStars");
+    if (heroStars) new StarField(heroStars, { alpha: 0.95 });
+    var nowStars = $("#nowStars");
+    if (nowStars) { nowStarField = new StarField(nowStars, { alpha: 0.82, interactive: true }); }
+    setupSparks();
+    // 锚点定位到动态渲染的章节
+    if (window.location.hash && /^#ch-\d+$/.test(window.location.hash)) {
+      var target = document.querySelector(window.location.hash);
+      if (target) window.setTimeout(function () { scrollToEl(target); }, 120);
+    }
+    // 首屏星星的轻微视差
+    var hero = $(".hero");
+    if (hero && !prefersReduced && window.matchMedia("(pointer: fine)").matches) {
+      var starsCanvas = $("#heroStars");
+      var sun = $(".hero-sun");
+      hero.addEventListener("pointermove", function (e) {
+        var r = hero.getBoundingClientRect();
+        var dx = (e.clientX - r.left) / r.width - 0.5;
+        var dy = (e.clientY - r.top) / r.height - 0.5;
+        if (starsCanvas) starsCanvas.style.transform = "translate(" + (dx * -8).toFixed(2) + "px," + (dy * -6).toFixed(2) + "px)";
+        if (sun) sun.style.marginLeft = (dx * -10).toFixed(2) + "px";
+      }, { passive: true });
+      hero.addEventListener("pointerleave", function () {
+        if (starsCanvas) starsCanvas.style.transform = "";
+        if (sun) sun.style.marginLeft = "";
+      });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();
+
+</script>
+</body>
+</html>
